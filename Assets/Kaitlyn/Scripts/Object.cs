@@ -1,0 +1,57 @@
+ using UnityEngine;
+
+public class Object : MonoBehaviour
+{
+    public bool affectedByPhysics = true;
+
+    public LayerMask groundLayer;
+
+    public float groundCheckDistance;
+    private bool _isGrounded;
+
+    private float gravityMult;
+    private float gravity = -9.81f;
+
+    private Rigidbody rb;
+    private TorsoMovement tm;
+
+    private Vector3 velocity;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+        tm = FindAnyObjectByType<TorsoMovement>();
+
+        gravityMult = tm.gravityMult;
+    }
+
+    
+    void Update()
+    {
+        
+    }
+
+    private void FixedUpdate()
+    {
+        _isGrounded = Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, groundCheckDistance, groundLayer);
+
+        if (affectedByPhysics)
+        {
+            if (_isGrounded && rb.linearVelocity.y < 0f)
+            {
+                velocity.y = -.15f;
+            }
+            else
+            {
+                velocity.y += gravity * (gravityMult * .5f) * Time.deltaTime;
+            }
+
+            rb.linearVelocity = velocity;
+        }
+        else
+        {
+           rb.linearVelocity = Vector3.zero;
+        }
+    }
+}
+
