@@ -30,21 +30,10 @@ public class TorsoMovement : MonoBehaviour
     private bool _isMovingDownSlope;
 
     [Space(7f)]
-    [Header("Grapple Settings")]
+    [Header("Grab Settings")]
     [Space(3f)]
-    public LayerMask grappleable;
-    public float maxGrappleDistance;
-    [Tooltip("How far from the wall you stop after grappling")]public float grappleOffset;
-    public float grappleDelay;
-    [Space(4f)]
-    public float grappleCooldown;
-    private float grappleCDTimer;
 
-    private bool _freeze;
-    private bool _grappling;
-    private Vector3 _grapplePoint;
-
-    public LineRenderer lr;
+    public float grabRange;
 
     [Space(7f)]
     [Header("Climb Settings")]
@@ -117,10 +106,10 @@ public class TorsoMovement : MonoBehaviour
         };
         #endregion
 
-        _controls.Player.Grapple.performed += ctx =>
-        {    
-            StartGrapple();
-        };
+        //_controls.Player.Grab.performed += ctx =>
+        //{
+        //    Grab();
+        //};
     }
 
     void OnEnable()
@@ -140,16 +129,6 @@ public class TorsoMovement : MonoBehaviour
     
     void Update()
     {
-        if(grappleCDTimer > 0)
-        {
-            grappleCDTimer -= Time.deltaTime;
-        }
-
-        //if (_freeze)
-        //{
-        //    _rb.linearVelocity = Vector3.zero;
-        //}
-
         if (_isClimbing)
         {
             _camController.horizontalDeadzoneAngle = 50f;
@@ -269,13 +248,6 @@ public class TorsoMovement : MonoBehaviour
         }
     }
 
-    private void LateUpdate()
-    {
-        if (_grappling)
-        {
-            lr.SetPosition(0, transform.position);
-        }
-    }
     
     private Vector3 AdjustMovementToSlope(Vector3 inputDir)
     {
@@ -317,64 +289,11 @@ public class TorsoMovement : MonoBehaviour
         return false;
     }
 
-    public void StartGrapple()
+   
+
+    public void Grab()
     {
-        if (grappleCDTimer > 0) return;
-        GameObject camera = _camController.gameObject;
 
-        _grappling = true;
-        //_freeze = true;
-
-        RaycastHit hit;
-        if (Physics.Raycast(transform.position, camera.transform.forward, out hit, maxGrappleDistance, grappleable))
-        {
-            _grapplePoint = hit.point;
-
-            Invoke(nameof(ExecuteGrapple), grappleDelay);
-        }
-        else
-        {
-            _grapplePoint = camera.transform.position + camera.transform.forward * maxGrappleDistance;
-            StopGrapple();
-        }
-
-        lr.enabled = true;
-        lr.SetPosition(1, _grapplePoint);
-    }
-
-    public void ExecuteGrapple()
-    {
-        StartCoroutine(Grapple());
-    }
-
-    public IEnumerator Grapple()
-    {
-        //_freeze = false;
-        float time = 0;
-        Vector3 startPos = transform.position;
-        Vector3 endPos = _grapplePoint;
-        while (Vector3.Distance(startPos, endPos) > grappleOffset) // i hate while loops :sob:
-        {
-            startPos = transform.position;
-            time += Time.deltaTime;
-
-            transform.position = Vector3.Lerp(startPos, endPos, time / 5);
-            yield return null;
-        }
-
-
-        Invoke(nameof(StopGrapple), 0);
-        yield return null;
-    }
-
-    public void StopGrapple()
-    {
-        _grappling = false;
-        //_freeze = false;
-
-        grappleCDTimer = grappleCooldown;
-
-        lr.enabled = false;
     }
 
     private void OnDrawGizmos()
