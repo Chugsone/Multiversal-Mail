@@ -53,5 +53,11 @@ public class InteractableObject : MonoBehaviour
            rb.linearVelocity = Vector3.zero;
         }
     }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red; //groundcheck ray
+        Gizmos.DrawLine(transform.position, transform.position + Vector3.down * groundCheckDistance);
+    }
 }
 

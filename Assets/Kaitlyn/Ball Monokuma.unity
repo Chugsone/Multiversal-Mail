@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 92292802}
   - component: {fileID: 92292801}
   - component: {fileID: 92292800}
+  - component: {fileID: 92292805}
   m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
@@ -255,12 +256,29 @@ Transform:
   m_GameObject: {fileID: 92292799}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.50688, y: 3.759, z: -2.165}
+  m_LocalPosition: {x: -5.50688, y: 2.01, z: -7.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &92292805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92292799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dd5b66fb201b8e408febfe83d2fbadf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
+  affectedByPhysics: 1
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 536870912
+  groundCheckDistance: 1.04
 --- !u!1 &139184604
 GameObject:
   m_ObjectHideFlags: 0

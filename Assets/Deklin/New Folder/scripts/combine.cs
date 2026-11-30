@@ -42,7 +42,23 @@ public class combine : MonoBehaviour
         Instantiate(hitbox, position, Quaternion.Euler(rotation));
         GameObject hit = Instantiate(hitbox, position, Quaternion.Euler(rotation));
         Debug.Log("combine");
+
+        if (!torso && !legs)
+        {
+            Vector3 positionCombine = transform.position + Camera.main.transform.forward * 2;
+            positionCombine.y = transform.position.y;
+
+            Vector3 rotationCombine = Camera.main.transform.rotation.eulerAngles;
+            rotationCombine.x = 0;
+            rotationCombine.z = 0;
+
+
+            Instantiate(combined, positionCombine, Quaternion.Euler(rotationCombine));
+           
+            Debug.Log("combine");
+        }
     }
+
     private void OnTriggerEnter(Collider hitbox)
     {
         if (CompareTag("Torso"))
