@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 7254619167114623952}
   - component: {fileID: 8382846841612229851}
   m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
+  m_Name: kickbox
+  m_TagString: Hitbox
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

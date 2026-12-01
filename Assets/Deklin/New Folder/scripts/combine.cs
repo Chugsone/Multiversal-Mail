@@ -31,49 +31,46 @@ public class combine : MonoBehaviour
     }
     public void fullbody(InputAction.CallbackContext ctx)
     {
-        Vector3 position = transform.position + Camera.main.transform.forward * 2;
-        position.y = transform.position.y;
-
-        Vector3 rotation = Camera.main.transform.rotation.eulerAngles;
-        rotation.x = 0;
-        rotation.z = 0;
-
-
-        Instantiate(hitbox, position, Quaternion.Euler(rotation));
-        GameObject hit = Instantiate(hitbox, position, Quaternion.Euler(rotation));
-        Debug.Log("combine");
-
-        if (!torso && !legs)
+        if (ctx.performed)
         {
-            Vector3 positionCombine = transform.position + Camera.main.transform.forward * 2;
-            positionCombine.y = transform.position.y;
+            Vector3 position = transform.position + Camera.main.transform.forward * 2;
+            position.y = transform.position.y;
 
-            Vector3 rotationCombine = Camera.main.transform.rotation.eulerAngles;
-            rotationCombine.x = 0;
-            rotationCombine.z = 0;
+            Vector3 rotation = Camera.main.transform.rotation.eulerAngles;
+            rotation.x = 0;
+            rotation.z = 0;
 
 
-            Instantiate(combined, positionCombine, Quaternion.Euler(rotationCombine));
-           
+            GameObject hit = Instantiate(hitbox, position, Quaternion.Euler(rotation));
             Debug.Log("combine");
+
+            if (!torso && !legs)
+            {
+                Vector3 positionCombine = transform.position + Camera.main.transform.forward * 2;
+                positionCombine.y = transform.position.y;
+
+                Vector3 rotationCombine = Camera.main.transform.rotation.eulerAngles;
+                rotationCombine.x = 0;
+                rotationCombine.z = 0;
+
+                combined.transform.SetPositionAndRotation(positionCombine, Quaternion.Euler(rotationCombine));
+                Debug.Log("combine");
+            }
         }
     }
 
-    private void OnTriggerEnter(Collider hitbox)
+    private void OnTriggerEnter(Collider collider)
     {
-        if (CompareTag("Torso"))
+        if (collider.CompareTag("Combine Sensor"))
         {
-            torso.SetActive(false);
+            if (CompareTag("Torso") || CompareTag("Legs"))
+            {
+                torso.SetActive(false);
+                legs.SetActive(false);
+                combined.SetActive(true);
 
-            legs.SetActive(false);
-            Debug.Log("torso");
-        }
-        if (CompareTag("Legs"))
-        {
-            torso.SetActive(false);
-
-            legs.SetActive(false);
-            Debug.Log("Legs");
+                Debug.Log(collider.name + " collided with " + name);
+            }
         }
     }
 }

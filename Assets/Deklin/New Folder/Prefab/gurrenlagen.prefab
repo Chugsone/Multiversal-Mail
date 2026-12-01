@@ -182,7 +182,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6854822303190225649, guid: 8496bb9d09281044d8c56d7617a4cdf1, type: 3}
       propertyPath: m_Name
-      value: Capsule Variant
+      value: gurrenlagen
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -212,9 +212,9 @@ MonoBehaviour:
   grappleable:
     serializedVersion: 2
     m_Bits: 0
-  maxGrappleDistance: 0
-  grappleOffset: 0
-  grappleDelay: 0
-  grappleCooldown: 2
+  maxGrappleDistance: 25
+  grappleOffset: 1.25
+  grappleDelay: 1
+  grappleCooldown: 5
   lr: {fileID: 0}
   _camController: {fileID: 0}

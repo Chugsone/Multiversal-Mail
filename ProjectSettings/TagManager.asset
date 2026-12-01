@@ -8,6 +8,8 @@ TagManager:
   - Legs
   - Torse
   - Torso
+  - Hitbox
+  - Combine Sensor
   layers:
   - Default
   - TransparentFX

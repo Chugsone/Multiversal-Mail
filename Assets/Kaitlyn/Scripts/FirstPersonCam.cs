@@ -9,6 +9,8 @@ public class FirstPersonCam : MonoBehaviour
     [Space(3f)]
     public Transform playerBody;
     public TorsoMovement torso;
+    public movement Legs;
+
     public Image crosshair;
 
     public Transform firstPersonCam;
@@ -36,6 +38,7 @@ public class FirstPersonCam : MonoBehaviour
 
     [Space(4f)]
     public bool isLocked;
+    public bool IsFisrstPerson; 
 
     private float _yRotation = 0f; // left and right
     private float _xRotation = 0f; // up and down
@@ -46,6 +49,7 @@ public class FirstPersonCam : MonoBehaviour
     {
         brain = Camera.main.gameObject.GetComponent<CinemachineBrain>();
         torso = FindAnyObjectByType<TorsoMovement>();
+        Legs = FindAnyObjectByType<movement>();
     }
 
     void Start()
@@ -82,6 +86,17 @@ public class FirstPersonCam : MonoBehaviour
 
     void Update()
     {
+        if (firstPerson != null && sideScroller != null)
+        {
+            if (CinemachineCore.IsLive(firstPerson))
+            {
+                IsFisrstPerson = true;
+            }
+            else if (CinemachineCore.IsLive(sideScroller))
+            {
+                IsFisrstPerson = false;
+            }
+        }
         if (isLocked)
         {
             Cursor.lockState = CursorLockMode.Locked;
@@ -137,6 +152,7 @@ public class FirstPersonCam : MonoBehaviour
                 sideScroller.Priority = 10;
 
                 torso.canMove = false;
+                Legs.canMove = true;
                 if(crosshair != null)
                 {
                     crosshair.enabled = false;
@@ -148,7 +164,8 @@ public class FirstPersonCam : MonoBehaviour
                 sideScroller.Priority = 0;
 
                 torso.canMove = true;
-                if(crosshair != null)
+                Legs.canMove = false;
+                if (crosshair != null)
                 {
                     crosshair.enabled = true;
                 }

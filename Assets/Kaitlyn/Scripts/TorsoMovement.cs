@@ -129,6 +129,16 @@ public class TorsoMovement : MonoBehaviour
     
     void Update()
     {
+        if (_camController.IsFisrstPerson)
+        {
+            canMove = true;
+        }
+        else
+        {
+            canMove = false;
+        }
+
+
         if (_isClimbing)
         {
             _camController.horizontalDeadzoneAngle = 50f;

@@ -28,35 +28,32 @@ public class dash : MonoBehaviour
     }
     public void dodash(InputAction.CallbackContext ctx)
     {
-        if (candash == true)
+        if (candash == true && ctx.performed && GetComponent<movement>().IsGrounded == false)
         {
-            if (GetComponent<movement>().IsGrounded == false && ctx.performed)
+            dashing = true;
+            Vector3 dashDirection = Camera.main.transform.forward;
+            dashDirection.y = 0;
+            if (dashing)
             {
-                dashing = true;
-                Vector3 dashDirection = Camera.main.transform.forward;
-                dashDirection.y = 0;
-                if (dashing)
-                {
-                    trail.SetActive(true);
-                    Funnalpartical.Emit(20);
-                    
-                    Vector3 position = transform.position + Camera.main.transform.forward * 2;
-                    position.y = transform.position.y;
+                trail.SetActive(true);
+                Funnalpartical.Emit(20);
 
-                    Vector3 rotation = Camera.main.transform.rotation.eulerAngles;
-                    rotation.x = 0;
-                    rotation.z = 0;
-                }
+                Vector3 position = transform.position + Camera.main.transform.forward * 2;
+                position.y = transform.position.y;
 
-                rb.AddForce(dashDirection * dashSpeed, ForceMode.VelocityChange);
-                dashing = true;
-                StartCoroutine(movementWallCooldown());
-                StartCoroutine(dashcooldown());
-              
-                dashDirection.x = 10;
-                dashDirection.z = 10;
-                
+                Vector3 rotation = Camera.main.transform.rotation.eulerAngles;
+                rotation.x = 0;
+                rotation.z = 0;
             }
+
+            rb.AddForce(dashDirection * dashSpeed, ForceMode.VelocityChange);
+            dashing = true;
+            StartCoroutine(movementWallCooldown());
+            StartCoroutine(dashcooldown());
+
+            dashDirection.x = 10;
+            dashDirection.z = 10;
+
         }
     }
     IEnumerator dashcooldown()

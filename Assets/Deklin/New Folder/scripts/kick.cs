@@ -26,22 +26,24 @@ public class kick : MonoBehaviour
     }
     public void hit(InputAction.CallbackContext ctx)
     {
-        Vector3 position = transform.position + Camera.main.transform.forward * 2;
-        position.y = transform.position.y;
+        if (ctx.performed)
+        {
+            Vector3 position = transform.position + Camera.main.transform.forward * 2;
+            position.y = transform.position.y;
 
-        Vector3 rotation = Camera.main.transform.rotation.eulerAngles;
-        rotation.x = 0;
-        rotation.z = 0;
+            Vector3 rotation = Camera.main.transform.rotation.eulerAngles;
+            rotation.x = 0;
+            rotation.z = 0;
 
-        
-        Instantiate(kickhit, position, Quaternion.Euler(rotation));
-        GameObject hit = Instantiate(kickhit, position, Quaternion.Euler(rotation));
-        hit.transform.SetParent(transform);
-        hit.transform.localScale = new Vector3(scale, scale, scale);
-        attacking = true;
-        Debug.Log("M1");
-        
-        StartCoroutine(TimeTillReset());
+
+            GameObject hit = Instantiate(kickhit, position, Quaternion.Euler(rotation));
+            hit.transform.SetParent(transform);
+            hit.transform.localScale = new Vector3(scale, scale, scale);
+            attacking = true;
+            Debug.Log("M1");
+
+            StartCoroutine(TimeTillReset());
+        }
 
     }
     IEnumerator TimeTillReset()

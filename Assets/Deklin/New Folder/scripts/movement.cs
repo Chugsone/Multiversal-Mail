@@ -20,6 +20,8 @@ public class movement : MonoBehaviour
     public Vector3 movementtttt;
     private float moveHorizontal;
     private float moveVertical;
+    public GameObject camControl;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -29,11 +31,22 @@ public class movement : MonoBehaviour
         Cursor.visible = false;
         canMove = true;
         camOn = true;
+        camControl = FindAnyObjectByType<FirstPersonCam>().gameObject;
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (camControl.GetComponent<FirstPersonCam>().IsFisrstPerson)
+        {
+            canMove = false;
+        }
+        else
+        {
+            canMove = true;
+        }
+
+
         if (camOn == false)
         {
             camera.SetActive(false);
@@ -79,7 +92,7 @@ public class movement : MonoBehaviour
     }
     public void jump (InputAction.CallbackContext ctx)
     {
-        if(IsGrounded == true) 
+        if(IsGrounded == true && canMove==true && ctx.performed) 
         { 
             rb.AddForce(Vector3.up * jumpforce, ForceMode.Impulse);
             IsGrounded = false;
