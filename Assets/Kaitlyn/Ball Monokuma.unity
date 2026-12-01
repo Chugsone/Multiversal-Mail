@@ -382,6 +382,11 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &440434725 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5455884855058790573, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
+  m_PrefabInstance: {fileID: 2936282053475491897}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &461126062
 GameObject:
   m_ObjectHideFlags: 0
@@ -621,11 +626,43 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &848772610 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7274999386080249018, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
+  m_PrefabInstance: {fileID: 2936282053475491897}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d31bdab119bf0fd41b0d07412930a3f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CamTest
 --- !u!4 &1020113513 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6303056471346713993, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
   m_PrefabInstance: {fileID: 2936282053475491897}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1020113519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440434725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebd535f3ef3e3da4ca8c76be237b6cb4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Grapple
+  grappleable:
+    serializedVersion: 2
+    m_Bits: 805306368
+  maxGrappleDistance: 25
+  grappleOffset: 1.2
+  grappleDelay: 0.3
+  grappleCooldown: 3
+  lr: {fileID: 1861120196}
+  _camController: {fileID: 848772610}
 --- !u!1001 &1216725474
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1237,6 +1274,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1020113513}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!120 &1861120196 stripped
+LineRenderer:
+  m_CorrespondingSourceObject: {fileID: 6411156611837776986, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
+  m_PrefabInstance: {fileID: 2936282053475491897}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1891668480
 GameObject:
   m_ObjectHideFlags: 0
@@ -1414,7 +1456,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6303056471346713993, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
       insertIndex: 3
       addedObject: {fileID: 1846648705}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5455884855058790573, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
+      insertIndex: 5
+      addedObject: {fileID: 1020113519}
   m_SourcePrefab: {fileID: 100100000, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

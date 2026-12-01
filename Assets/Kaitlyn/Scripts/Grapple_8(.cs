@@ -20,11 +20,17 @@ public class Grapple : MonoBehaviour
 
     public LineRenderer lr;
     public FirstPersonCam _camController;
+    private InputSystem_Actions _controls;
 
 
     void Start()
     {
-        
+        _controls = FindAnyObjectByType<TorsoMovement>()._controls;
+
+        _controls.Player.Grapple.performed += ctx =>
+        {
+            StartGrapple();
+        };
     }
 
     
@@ -49,32 +55,29 @@ public class Grapple : MonoBehaviour
         }
     }
 
-    public void StartGrapple(InputAction.CallbackContext ctx)
-    {
-        if (ctx.performed)
+    public void StartGrapple()
+    {      
+        if (grappleCDTimer > 0) return;
+        GameObject camera = _camController.gameObject;
+
+        _grappling = true;
+        //_freeze = true;
+
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position, camera.transform.forward, out hit, maxGrappleDistance, grappleable))
         {
-            if (grappleCDTimer > 0) return;
-            GameObject camera = _camController.gameObject;
+            _grapplePoint = hit.point;
 
-            _grappling = true;
-            //_freeze = true;
+            Invoke(nameof(ExecuteGrapple), grappleDelay);
+        }
+        else
+        {
+            _grapplePoint = camera.transform.position + camera.transform.forward * maxGrappleDistance;
+            StopGrapple();
+        }
 
-            RaycastHit hit;
-            if (Physics.Raycast(transform.position, camera.transform.forward, out hit, maxGrappleDistance, grappleable))
-            {
-                _grapplePoint = hit.point;
-
-                Invoke(nameof(ExecuteGrapple), grappleDelay);
-            }
-            else
-            {
-                _grapplePoint = camera.transform.position + camera.transform.forward * maxGrappleDistance;
-                StopGrapple();
-            }
-
-            lr.enabled = true;
-            lr.SetPosition(1, _grapplePoint);
-        }     
+        lr.enabled = true;
+        lr.SetPosition(1, _grapplePoint);             
     }
 
     public void ExecuteGrapple()

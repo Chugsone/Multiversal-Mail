@@ -50,7 +50,7 @@ public class TorsoMovement : MonoBehaviour
 
     [Space(7f)]
     public FirstPersonCam _camController;
-    private InputSystem_Actions _controls;
+    [HideInInspector]public InputSystem_Actions _controls;
     private Vector2 _moveInput;
     private Vector3 _movementVelocity;
     public Vector3 LastDirection { get; private set; }
