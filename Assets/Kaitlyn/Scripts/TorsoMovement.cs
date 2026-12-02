@@ -33,9 +33,9 @@ public class TorsoMovement : MonoBehaviour
     [Header("Grab Settings")]
     [Space(3f)]
 
-    public float grabRange;
-    public float maxGrabDistance;
-    public Transform holdPos;
+    [Tooltip("How far you can reach.")]public float grabRange;
+    //public float maxGrabDistance;
+    [Tooltip("The center of the held object. SHOULD BE CHILDED TO THE CAMERA.")] public Transform holdPos;
     private bool holdingObj;
     private GameObject heldObj;
 
@@ -54,7 +54,7 @@ public class TorsoMovement : MonoBehaviour
 
     [Space(7f)]
     public FirstPersonCam _camController;
-    [HideInInspector]public InputSystem_Actions _controls;
+    [HideInInspector]public InputSystem_Actions _controls; // ignore the green trus
     private Vector2 _moveInput;
     private Vector3 _movementVelocity;
     public Vector3 LastDirection { get; private set; }
@@ -112,7 +112,10 @@ public class TorsoMovement : MonoBehaviour
 
         _controls.Player.Grab.performed += ctx =>
         {
-            Grab();
+            if (!_isClimbing)
+            {
+                Grab();
+            }
         };
     }
 
@@ -132,7 +135,7 @@ public class TorsoMovement : MonoBehaviour
     }
     
     void Update()
-    {
+    {       
         if (_camController.IsFisrstPerson)
         {
             canMove = true;
@@ -146,6 +149,7 @@ public class TorsoMovement : MonoBehaviour
         {
             _camController.horizontalDeadzoneAngle = 50f;
         }
+    
 
         GameObject camera = _camController.gameObject;
         _camController._MouseInput = _controls.Player.Look.ReadValue<Vector2>();
@@ -157,6 +161,11 @@ public class TorsoMovement : MonoBehaviour
         up.Normalize();
         forward.Normalize();
         right.Normalize();
+
+        if (holdingObj)
+        {
+            return;
+        }
 
         Vector3 moveDirection;
 
@@ -318,25 +327,45 @@ public class TorsoMovement : MonoBehaviour
 
     public void Grab()
     {
-
-        RaycastHit hit;
-        if (Physics.Raycast(_camController.transform.position, _camController.transform.position + LookingDirection * grabRange, out hit, maxGrabDistance))
+        if (heldObj != null)
         {
-            if(hit.collider.CompareTag("Object"))
+            InteractableObject obj = heldObj.GetComponent<InteractableObject>();
+
+            if (obj != null)
             {
-                InteractableObject obj = hit.collider.GetComponent<InteractableObject>();
-
-                if (obj != null)
-                {
-                    obj.affectedByPhysics = false;
-                    heldObj = obj.gameObject;
-                    obj.transform.position = holdPos.position;
-                    holdingObj = true;
-                    Debug.Log("Grabbed: " + hit.collider.name);
-                }
-
+                obj.affectedByPhysics = true;
+                heldObj = null;
+                obj.transform.position = holdPos.position;
+                holdingObj = false;
             }
         }
+        else
+        {
+            RaycastHit hit;
+            if (Physics.Raycast(_camController.transform.position, LookingDirection, out hit, grabRange))
+            {
+                Debug.Log("gurt");
+                if (hit.collider.CompareTag("Object"))
+                {
+                    InteractableObject obj = hit.collider.GetComponent<InteractableObject>();
+
+                    if (obj != null)
+                    {
+                        obj.affectedByPhysics = false;
+                        heldObj = obj.gameObject;
+                        obj.transform.position = holdPos.position;
+                        holdingObj = true;
+                        Debug.Log("Grabbed: " + hit.collider.name);
+                    }
+
+                }
+            }
+            else
+            {
+                Debug.Log("bunk");
+            }
+        }
+        
     }
 
     private void OnDrawGizmos()

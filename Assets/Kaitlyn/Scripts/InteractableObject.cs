@@ -6,7 +6,7 @@ public class InteractableObject : MonoBehaviour
 
     public LayerMask groundLayer;
 
-    public float groundCheckDistance;
+    [Tooltip("Make sure teh Gizmo only bearly sticks out below the object.")]public float groundCheckDistance;
     private bool _isGrounded;
 
     private float gravityMult;
