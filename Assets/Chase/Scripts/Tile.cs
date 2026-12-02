@@ -30,6 +30,7 @@ public class Tile : MonoBehaviour
 
     private void OnMouseDown()
     {
+        Debug.Log("clicking bruh");
        gameManager.PlayLightAndTone(tileId);
     }
 }

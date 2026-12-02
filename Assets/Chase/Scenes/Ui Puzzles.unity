@@ -3578,7 +3578,7 @@ MonoBehaviour:
   numCols: 4
   tilePrefab: {fileID: 999596152380565876, guid: 63cf551ecaddd07438223b4bc57c5e83, type: 3}
   gameArea: {fileID: 1132837398}
-  duration: 0.02
+  duration: 4
   audioSource: {fileID: 0}
 --- !u!82 &1240824100
 AudioSource:

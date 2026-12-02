@@ -42,7 +42,7 @@ public class GameManager : MonoBehaviour
     }
     private IEnumerator FlashTile(int index)
     {
-        tile[index].TurnOff();
+        tile[index].TurnOn();
         yield return new WaitForSeconds(duration);
         tile[index].TurnOff();
     }
