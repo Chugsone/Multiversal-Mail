@@ -34,6 +34,10 @@ public class TorsoMovement : MonoBehaviour
     [Space(3f)]
 
     public float grabRange;
+    public float maxGrabDistance;
+    public Transform holdPos;
+    private bool holdingObj;
+    private GameObject heldObj;
 
     [Space(7f)]
     [Header("Climb Settings")]
@@ -106,10 +110,10 @@ public class TorsoMovement : MonoBehaviour
         };
         #endregion
 
-        //_controls.Player.Grab.performed += ctx =>
-        //{
-        //    Grab();
-        //};
+        _controls.Player.Grab.performed += ctx =>
+        {
+            Grab();
+        };
     }
 
     void OnEnable()
@@ -124,7 +128,7 @@ public class TorsoMovement : MonoBehaviour
 
     void Start()
     {
-
+        heldObj = null;
     }
     
     void Update()
@@ -136,8 +140,7 @@ public class TorsoMovement : MonoBehaviour
         else
         {
             canMove = false;
-        }
-
+        }      
 
         if (_isClimbing)
         {
@@ -256,9 +259,21 @@ public class TorsoMovement : MonoBehaviour
         {
             _movementVelocity.y += gravity * (gravityMult * .5f) * Time.deltaTime;
         }
+
+
+
+        if (holdingObj && heldObj != null)
+        {
+            heldObj.transform.position = holdPos.position;
+        }
+        else
+        {
+            holdingObj = false;
+            heldObj = null;
+        }
     }
 
-    
+
     private Vector3 AdjustMovementToSlope(Vector3 inputDir)
     {
         if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, groundCheckDistance, groundLayer))
@@ -304,6 +319,24 @@ public class TorsoMovement : MonoBehaviour
     public void Grab()
     {
 
+        RaycastHit hit;
+        if (Physics.Raycast(_camController.transform.position, _camController.transform.position + LookingDirection * grabRange, out hit, maxGrabDistance))
+        {
+            if(hit.collider.CompareTag("Object"))
+            {
+                InteractableObject obj = hit.collider.GetComponent<InteractableObject>();
+
+                if (obj != null)
+                {
+                    obj.affectedByPhysics = false;
+                    heldObj = obj.gameObject;
+                    obj.transform.position = holdPos.position;
+                    holdingObj = true;
+                    Debug.Log("Grabbed: " + hit.collider.name);
+                }
+
+            }
+        }
     }
 
     private void OnDrawGizmos()
@@ -331,5 +364,8 @@ public class TorsoMovement : MonoBehaviour
 
         Gizmos.color = Color.peru; // wallcheck ray
         Gizmos.DrawLine(transform.position, transform.position + forward * wallCheckRadius);
+
+        Gizmos.color = Color.honeydew; // grab ray
+        Gizmos.DrawLine(_camController.transform.position, (_camController.transform.position + LookingDirection * grabRange));
     }
 }

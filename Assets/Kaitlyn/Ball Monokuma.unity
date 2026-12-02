@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 92292805}
   m_Layer: 0
   m_Name: Cylinder
-  m_TagString: Untagged
+  m_TagString: Object
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -162,10 +162,10 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!136 &92292801
 CapsuleCollider:
@@ -637,6 +637,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d31bdab119bf0fd41b0d07412930a3f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CamTest
+--- !u!4 &848772615 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6714567662054461311, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
+  m_PrefabInstance: {fileID: 2936282053475491897}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1020113513 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6303056471346713993, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
@@ -722,6 +727,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bfc2ab57f7a18174faa70f639c19785a, type: 3}
+--- !u!1 &1246765494
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1246765495}
+  m_Layer: 0
+  m_Name: hold pos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1246765495
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246765494}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.37126994, y: -0.54499996, z: 1.4164901}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 848772615}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1268113319
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1439,6 +1475,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7267843412038845214, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
+      propertyPath: holdPos
+      value: 
+      objectReference: {fileID: 1246765495}
+    - target: {fileID: 7267843412038845214, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
+      propertyPath: grabRange
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7267843412038845214, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
+      propertyPath: maxGrabDistance
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7267843412038845214, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
       propertyPath: wallCheckRadius
       value: 0.6
       objectReference: {fileID: 0}
@@ -1456,6 +1504,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6303056471346713993, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
       insertIndex: 3
       addedObject: {fileID: 1846648705}
+    - targetCorrespondingSourceObject: {fileID: 6714567662054461311, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1246765495}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5455884855058790573, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
       insertIndex: 5
