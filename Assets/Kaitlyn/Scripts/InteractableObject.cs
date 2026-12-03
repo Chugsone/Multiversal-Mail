@@ -2,7 +2,8 @@
 
 public class InteractableObject : MonoBehaviour
 {
-    public bool affectedByPhysics = true;
+    public bool held = false;
+    private bool affectedByPhysics = true;
 
     public LayerMask groundLayer;
 
@@ -13,6 +14,7 @@ public class InteractableObject : MonoBehaviour
     private float gravity = -9.81f;
 
     private Rigidbody rb;
+    private Collider col;
     private TorsoMovement tm;
 
     private Vector3 velocity;
@@ -21,6 +23,7 @@ public class InteractableObject : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         tm = FindAnyObjectByType<TorsoMovement>();
+        col = GetComponent<Collider>();
 
         gravityMult = tm.gravityMult;
     }
@@ -28,7 +31,16 @@ public class InteractableObject : MonoBehaviour
     
     void Update()
     {
-        
+        if(held)
+        {
+            affectedByPhysics = false;
+            col.enabled = false;
+        }
+        else
+        {
+            affectedByPhysics = true;
+            col.enabled = true;
+        }
     }
 
     private void FixedUpdate()
@@ -37,7 +49,7 @@ public class InteractableObject : MonoBehaviour
 
         if (affectedByPhysics)
         {
-            if (_isGrounded && rb.linearVelocity.y < 0f)
+            if (_isGrounded)
             {
                 velocity.y = -.15f;
             }

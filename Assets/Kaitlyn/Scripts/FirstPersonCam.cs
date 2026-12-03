@@ -119,7 +119,7 @@ public class FirstPersonCam : MonoBehaviour
         _yRotation = Mathf.Clamp(_yRotation, -verticalMaxAngle, verticalMinAngle);
 
         float currentAngle = Mathf.Clamp(playerBody.rotation.eulerAngles.y, -horizontalDeadzoneAngle, horizontalDeadzoneAngle);
-        if (torso._isClimbing)
+        if (torso.isClimbing)
         {
             _xRotation = Mathf.Clamp(_xRotation, -horizontalDeadzoneAngle, horizontalDeadzoneAngle);
         }

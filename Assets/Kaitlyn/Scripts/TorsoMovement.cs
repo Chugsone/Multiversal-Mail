@@ -30,16 +30,6 @@ public class TorsoMovement : MonoBehaviour
     private bool _isMovingDownSlope;
 
     [Space(7f)]
-    [Header("Grab Settings")]
-    [Space(3f)]
-
-    [Tooltip("How far you can reach.")]public float grabRange;
-    //public float maxGrabDistance;
-    [Tooltip("The center of the held object. SHOULD BE CHILDED TO THE CAMERA.")] public Transform holdPos;
-    private bool holdingObj;
-    private GameObject heldObj;
-
-    [Space(7f)]
     [Header("Climb Settings")]
     [Space(3f)]
 
@@ -50,10 +40,11 @@ public class TorsoMovement : MonoBehaviour
     [SerializeField] private float wallCheckRadius;
     [SerializeField] private float wallCheckOffset;
     private Vector3 wallCheckPos;
-    public bool _isClimbing;
+    public bool isClimbing;
 
     [Space(7f)]
     public FirstPersonCam _camController;
+    private Grab _grab;
     [HideInInspector]public InputSystem_Actions _controls; // ignore the green trus
     private Vector2 _moveInput;
     private Vector3 _movementVelocity;
@@ -66,6 +57,7 @@ public class TorsoMovement : MonoBehaviour
     {
         _controls = new InputSystem_Actions();
         _rb = GetComponent<Rigidbody>();
+        _grab = GetComponent<Grab>();
         LastDirection = transform.forward;
 
 
@@ -79,13 +71,14 @@ public class TorsoMovement : MonoBehaviour
         _controls.Player.Move.performed += ctx =>
         {
             if (!canMove) return;
+            if(_grab.holdingObj)return;
 
             _moveInput = ctx.ReadValue<Vector2>();
             Quaternion camRotation = Quaternion.Euler(0f, _camController.transform.eulerAngles.y, 0f);
             transform.rotation = camRotation;
             _camController._resetXRotation = 0f;
             _camController.SetDefaultRotation();
-            if (_isClimbing)
+            if (isClimbing)
             {
                 _camController.horizontalDeadzoneAngle = 50f;
             }
@@ -99,7 +92,7 @@ public class TorsoMovement : MonoBehaviour
             _moveInput = Vector2.zero;
             _rb.linearVelocity = Vector2.zero;
 
-            if (_isClimbing)
+            if (isClimbing)
             {
                 _camController.horizontalDeadzoneAngle = 50f;
             }
@@ -108,15 +101,7 @@ public class TorsoMovement : MonoBehaviour
                 _camController.horizontalDeadzoneAngle = deadzoneAngle; //reset the deadzone angle when you stop moving
             }       
         };
-        #endregion
-
-        _controls.Player.Grab.performed += ctx =>
-        {
-            if (!_isClimbing)
-            {
-                Grab();
-            }
-        };
+        #endregion       
     }
 
     void OnEnable()
@@ -131,7 +116,7 @@ public class TorsoMovement : MonoBehaviour
 
     void Start()
     {
-        heldObj = null;
+
     }
     
     void Update()
@@ -145,11 +130,13 @@ public class TorsoMovement : MonoBehaviour
             canMove = false;
         }      
 
-        if (_isClimbing)
+        if (isClimbing)
         {
             _camController.horizontalDeadzoneAngle = 50f;
         }
-    
+
+
+
 
         GameObject camera = _camController.gameObject;
         _camController._MouseInput = _controls.Player.Look.ReadValue<Vector2>();
@@ -162,14 +149,9 @@ public class TorsoMovement : MonoBehaviour
         forward.Normalize();
         right.Normalize();
 
-        if (holdingObj)
-        {
-            return;
-        }
-
         Vector3 moveDirection;
 
-        if (_isClimbing)
+        if (isClimbing)
         {
             if (!Physics.Raycast(transform.position, LastDirection, out RaycastHit hit, wallCheckRadius + 1, climbable) && _isGrounded)
             {
@@ -199,7 +181,7 @@ public class TorsoMovement : MonoBehaviour
         Vector3 adjustedMoveDirection = AdjustMovementToSlope(moveDirection);
 
 
-        if (_isClimbing)
+        if (isClimbing)
         {
             moveDirection = moveDirection.normalized;
         }
@@ -212,7 +194,7 @@ public class TorsoMovement : MonoBehaviour
 
         if (_moveInput.magnitude > 0.01f)
         {
-            if (_isClimbing)
+            if (isClimbing)
             {
                 _movementVelocity.x = moveDirection.x * (climbSpeed);
                 _movementVelocity.z = moveDirection.z * (climbSpeed);
@@ -227,7 +209,7 @@ public class TorsoMovement : MonoBehaviour
         }
         else
         {
-            if (_isClimbing)
+            if (isClimbing)
             {
                 _movementVelocity.x = 0;
                 _movementVelocity.z = 0;
@@ -253,32 +235,20 @@ public class TorsoMovement : MonoBehaviour
         wallCheckPos = new Vector3(forward.x, 0,0);
 
         _isGrounded = Physics.CheckBox(_groundCheckPoint.position, _groundCheckSize / 2, _groundCheckPoint.rotation, groundLayer);
-        _isClimbing = Physics.CheckSphere(transform.position + (wallCheckPos * wallCheckOffset), wallCheckRadius, climbable);
+        isClimbing = Physics.CheckSphere(transform.position + (wallCheckPos * wallCheckOffset), wallCheckRadius, climbable);
 
 
         if (_isGrounded && _movementVelocity.y < 0f)
         {
             _movementVelocity.y = -.15f;
         }
-        else if (_isClimbing)
+        else if (isClimbing)
         {
             
         }
         else
         {
             _movementVelocity.y += gravity * (gravityMult * .5f) * Time.deltaTime;
-        }
-
-
-
-        if (holdingObj && heldObj != null)
-        {
-            heldObj.transform.position = holdPos.position;
-        }
-        else
-        {
-            holdingObj = false;
-            heldObj = null;
         }
     }
 
@@ -325,48 +295,7 @@ public class TorsoMovement : MonoBehaviour
 
    
 
-    public void Grab()
-    {
-        if (heldObj != null)
-        {
-            InteractableObject obj = heldObj.GetComponent<InteractableObject>();
-
-            if (obj != null)
-            {
-                obj.affectedByPhysics = true;
-                heldObj = null;
-                obj.transform.position = holdPos.position;
-                holdingObj = false;
-            }
-        }
-        else
-        {
-            RaycastHit hit;
-            if (Physics.Raycast(_camController.transform.position, LookingDirection, out hit, grabRange))
-            {
-                Debug.Log("gurt");
-                if (hit.collider.CompareTag("Object"))
-                {
-                    InteractableObject obj = hit.collider.GetComponent<InteractableObject>();
-
-                    if (obj != null)
-                    {
-                        obj.affectedByPhysics = false;
-                        heldObj = obj.gameObject;
-                        obj.transform.position = holdPos.position;
-                        holdingObj = true;
-                        Debug.Log("Grabbed: " + hit.collider.name);
-                    }
-
-                }
-            }
-            else
-            {
-                Debug.Log("bunk");
-            }
-        }
-        
-    }
+    
 
     private void OnDrawGizmos()
     {
@@ -393,8 +322,5 @@ public class TorsoMovement : MonoBehaviour
 
         Gizmos.color = Color.peru; // wallcheck ray
         Gizmos.DrawLine(transform.position, transform.position + forward * wallCheckRadius);
-
-        Gizmos.color = Color.honeydew; // grab ray
-        Gizmos.DrawLine(_camController.transform.position, (_camController.transform.position + LookingDirection * grabRange));
     }
 }
