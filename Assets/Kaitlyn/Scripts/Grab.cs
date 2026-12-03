@@ -22,6 +22,8 @@ public class Grab : MonoBehaviour
     private float origGrappleCD;
     private float grappleCD;
 
+    [SerializeField] private float lerpSpeed;
+
     public FirstPersonCam _camController;
     private InputSystem_Actions _controls;
     [SerializeField]private TorsoMovement _torso;
@@ -73,7 +75,7 @@ public class Grab : MonoBehaviour
     {
         if (holdingObj && heldObj != null)
         {
-            heldObj.transform.position = holdPos.position;
+            heldObj.transform.position = Vector3.Lerp(heldObj.transform.position, holdPos.position, lerpSpeed * Time.fixedDeltaTime);
         }
         else
         {

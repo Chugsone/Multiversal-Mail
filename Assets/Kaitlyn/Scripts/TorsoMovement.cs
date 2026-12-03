@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.Rendering;
@@ -53,6 +54,8 @@ public class TorsoMovement : MonoBehaviour
 
     Vector3 testr;
 
+    private event EventHandler<EventArgs> onWallExit;
+
     private void Awake()
     {
         _controls = new InputSystem_Actions();
@@ -61,7 +64,7 @@ public class TorsoMovement : MonoBehaviour
         LastDirection = transform.forward;
 
 
-        _controls.Player.CamSwitch.performed += ctx =>
+        _controls.Player.CamSwitch.performed += _ =>
         {    
             _camController.CamSwitch();
         };
@@ -107,11 +110,23 @@ public class TorsoMovement : MonoBehaviour
     void OnEnable()
     {
         _controls.Enable();
+
+        onWallExit += TorsoMovement_onWallExit;
     }
 
     private void OnDisable()
     {
         _controls.Disable();
+
+        onWallExit -= TorsoMovement_onWallExit;
+    }
+
+    private void TorsoMovement_onWallExit(object sender, EventArgs e)
+    {
+        float y = 0;
+
+        _rb.linearVelocity = new(_rb.linearVelocity.x, y, _rb.linearVelocity.z);
+        _movementVelocity.y *= 0.3f;
     }
 
     void Start()
@@ -134,9 +149,6 @@ public class TorsoMovement : MonoBehaviour
         {
             _camController.horizontalDeadzoneAngle = 50f;
         }
-
-
-
 
         GameObject camera = _camController.gameObject;
         _camController._MouseInput = _controls.Player.Look.ReadValue<Vector2>();
@@ -235,8 +247,14 @@ public class TorsoMovement : MonoBehaviour
         wallCheckPos = new Vector3(forward.x, 0,0);
 
         _isGrounded = Physics.CheckBox(_groundCheckPoint.position, _groundCheckSize / 2, _groundCheckPoint.rotation, groundLayer);
-        isClimbing = Physics.CheckSphere(transform.position + (wallCheckPos * wallCheckOffset), wallCheckRadius, climbable);
+        bool isNowClimbing = Physics.CheckSphere(transform.position + (wallCheckPos * wallCheckOffset), wallCheckRadius, climbable);
 
+        if (isClimbing && !isNowClimbing)
+        {
+            onWallExit.Invoke(this, new());
+        }
+
+        isClimbing = isNowClimbing;
 
         if (_isGrounded && _movementVelocity.y < 0f)
         {
