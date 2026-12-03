@@ -883,7 +883,7 @@ MonoBehaviour:
   SideToSide: 0
   ForwordToBack: 0
   DiagnalToBack: 0
-  PlatformMove: 0
+  PlatformMove: 1
   TravalmaxX: 10
   TravalfrequencyX: 0.5
   TravalmaxZ: 5
@@ -978,7 +978,8 @@ Transform:
   m_LocalPosition: {x: 10.74, y: 0.73, z: -3.69}
   m_LocalScale: {x: 3.8609743, y: 1, z: 4.133094}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2093267869}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1020113513 stripped
@@ -2001,12 +2002,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2093267865}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.74, y: 1.342, z: -3.69}
-  m_LocalScale: {x: 3.2096665, y: 0.3496976, z: 3.461838}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.612, z: 0}
+  m_LocalScale: {x: 0.83131003, y: 0.3496976, z: 0.83759}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1010868904}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2093267870
 MonoBehaviour:
@@ -2283,4 +2284,3 @@ SceneRoots:
   - {fileID: 92292804}
   - {fileID: 2114350952}
   - {fileID: 1010868904}
-  - {fileID: 2093267869}

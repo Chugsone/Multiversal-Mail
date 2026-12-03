@@ -249,6 +249,11 @@ public class TorsoMovement : MonoBehaviour
         _isGrounded = Physics.CheckBox(_groundCheckPoint.position, _groundCheckSize / 2, _groundCheckPoint.rotation, groundLayer);
         bool isNowClimbing = Physics.CheckSphere(transform.position + (wallCheckPos * wallCheckOffset), wallCheckRadius, climbable);
 
+        if (_grab.holdingObj)
+        {
+            isNowClimbing = false;
+        }
+
         if (isClimbing && !isNowClimbing)
         {
             onWallExit.Invoke(this, new());
