@@ -36,7 +36,7 @@ public class Grab : MonoBehaviour
         heldObj = null;
         origVertMinAngle = _camController.verticalMinAngle;
         origGrappleCD = _grapple.grappleCooldown;
-        grappleCD = _grapple.grappleCooldown * .7f;
+        grappleCD = _grapple.grappleCooldown * .17f;
 
         _controls.Player.Grab.performed += ctx =>
         {
