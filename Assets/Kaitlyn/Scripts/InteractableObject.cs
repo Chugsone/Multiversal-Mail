@@ -19,8 +19,12 @@ public class InteractableObject : MonoBehaviour
 
     private Vector3 velocity;
 
+    private Animator animator;
+
     void Start()
     {
+        animator = GetComponent<Animator>();
+
         rb = GetComponent<Rigidbody>();
         tm = FindAnyObjectByType<TorsoMovement>();
         col = GetComponent<Collider>();
@@ -64,6 +68,12 @@ public class InteractableObject : MonoBehaviour
         {
            rb.linearVelocity = Vector3.zero;
         }
+    }
+
+    public void ButtonTest()
+    {
+        
+        animator.Play("Test");
     }
 
     private void OnDrawGizmos()

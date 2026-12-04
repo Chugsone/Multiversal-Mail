@@ -25,6 +25,7 @@ public class Grab : MonoBehaviour
     [SerializeField] private float lerpSpeed;
 
     public FirstPersonCam _camController;
+    public Animator leftHand;
     private InputSystem_Actions _controls;
     [SerializeField]private TorsoMovement _torso;
     private Grapple _grapple;

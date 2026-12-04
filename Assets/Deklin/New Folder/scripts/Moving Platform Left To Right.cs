@@ -7,11 +7,11 @@ public class MovingPlatformLeftToRight : MonoBehaviour
     public bool DiagnalToBack;
     [field: SerializeField] public bool PlatformMove { get; set; }
     public float TravalmaxX = 10;
-    public float TravalfrequencyX = 10;
+    [field: SerializeField] public float TravalfrequencyX { get; set; }
     private float originalX; 
     private float originalZ;
     public float TravalmaxZ = 10;
-    public float TravalfrequencyZ = 10;
+    [field: SerializeField] public float TravalfrequencyZ { get; set; }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

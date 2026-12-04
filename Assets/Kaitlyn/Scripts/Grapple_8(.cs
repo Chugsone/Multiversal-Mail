@@ -19,6 +19,7 @@ public class Grapple : MonoBehaviour
     private Vector3 _grapplePoint;
 
     public LineRenderer lr;
+    public Animator RightHand;
     public FirstPersonCam _camController;
     private InputSystem_Actions _controls;
 
