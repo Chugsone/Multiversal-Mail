@@ -805,6 +805,7 @@ GameObject:
   m_Component:
   - component: {fileID: 974447436}
   - component: {fileID: 974447437}
+  - component: {fileID: 974447438}
   m_Layer: 29
   m_Name: PressurePlate
   m_TagString: Untagged
@@ -822,7 +823,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.525, z: 0}
-  m_LocalScale: {x: 1, y: 0.082475, z: 1}
+  m_LocalScale: {x: 0.89128, y: 0.082475, z: 0.91653}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2114350952}
@@ -848,6 +849,49 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &974447438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 974447435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8afca96432fd9d4da0e2d9e71dc2a79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pedestal
+  triggredByObject: 1
+  onTriggered:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1010868900}
+        m_TargetAssemblyTypeName: MovingPlatformLeftToRight, Assembly-CSharp
+        m_MethodName: set_PlatformMove
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  onUntriggered:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1010868900}
+        m_TargetAssemblyTypeName: MovingPlatformLeftToRight, Assembly-CSharp
+        m_MethodName: set_PlatformMove
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1010868899
 GameObject:
   m_ObjectHideFlags: 0
@@ -880,10 +924,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 116938478ad12684e9c6b7f282578862, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatformLeftToRight
-  SideToSide: 0
+  SideToSide: 1
   ForwordToBack: 0
   DiagnalToBack: 0
-  PlatformMove: 1
+  <PlatformMove>k__BackingField: 0
   TravalmaxX: 10
   TravalfrequencyX: 0.5
   TravalmaxZ: 5

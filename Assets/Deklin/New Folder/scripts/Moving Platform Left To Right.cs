@@ -5,7 +5,7 @@ public class MovingPlatformLeftToRight : MonoBehaviour
     public bool SideToSide;
     public bool ForwordToBack;
     public bool DiagnalToBack;
-    public bool PlatformMove;
+    [field: SerializeField] public bool PlatformMove { get; set; }
     public float TravalmaxX = 10;
     public float TravalfrequencyX = 10;
     private float originalX; 
@@ -16,19 +16,24 @@ public class MovingPlatformLeftToRight : MonoBehaviour
     void Start()
     {
         originalX = transform.position.y;
-        PlatformMove = true;
+        //PlatformMove = true;
         originalZ = transform.position.y;
     }
 
     // Update is called once per frame
     void Update()
     {
+        if(PlatformMove == false)
+        {
+           return;
+        }
+
         if (DiagnalToBack == true)
         {
-        float x = Mathf.Sin(Time.time * TravalfrequencyX) * TravalmaxX + originalX;
-        float y = transform.position.y;
-        float z = Mathf.Sin(Time.time * TravalfrequencyZ) * TravalmaxZ + originalZ;
-        transform.position = new Vector3(x, y, z);
+            float x = Mathf.Sin(Time.time * TravalfrequencyX) * TravalmaxX + originalX;
+            float y = transform.position.y;
+            float z = Mathf.Sin(Time.time * TravalfrequencyZ) * TravalmaxZ + originalZ;
+            transform.position = new Vector3(x, y, z);
         }
         if (SideToSide == true)
         {

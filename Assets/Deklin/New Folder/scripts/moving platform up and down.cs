@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class movingplatformupanddown : MonoBehaviour
 {
-    public bool PlatformMove;
+    [field: SerializeField] public bool PlatformMove { get; set; }
     public float hightmax = 10;
     public float hightfrequency = 10;
     private float originalY;
@@ -10,14 +10,16 @@ public class movingplatformupanddown : MonoBehaviour
     void Start()
     {
         originalY = transform.position.y;
-        PlatformMove = true; 
+        //PlatformMove = true; 
     }
 
     // Update is called once per frame
     void Update()
     {
-
-       
+        if (PlatformMove == false)
+        {
+            return;
+        }
 
         float x = transform.position.x;
         float y = Mathf.Sin(Time.time * hightfrequency) * hightmax + originalY;
