@@ -45,6 +45,8 @@ public class TorsoMovement : MonoBehaviour
 
     [Space(7f)]
     public FirstPersonCam _camController;
+    public Animator leftHand;
+    public Animator rightHand;
     private Grab _grab;
     [HideInInspector]public InputSystem_Actions _controls; // ignore the green trus
     private Vector2 _moveInput;
@@ -88,6 +90,9 @@ public class TorsoMovement : MonoBehaviour
             else
             {
                 _camController.horizontalDeadzoneAngle = 0f; //so when you look around while walking youll automatically rotate
+
+                leftHand.SetBool("Walking", true);
+                rightHand.SetBool("Walking", true);
             }
         };
         _controls.Player.Move.canceled += ctx =>
@@ -102,6 +107,9 @@ public class TorsoMovement : MonoBehaviour
             else
             {
                 _camController.horizontalDeadzoneAngle = deadzoneAngle; //reset the deadzone angle when you stop moving
+
+                leftHand.SetBool("Walking", false);
+                rightHand.SetBool("Walking", false);
             }       
         };
         #endregion       

@@ -798,7 +798,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &789219297
 Transform:
   m_ObjectHideFlags: 0
@@ -1271,7 +1271,7 @@ MonoBehaviour:
   grappleDelay: 0.3
   grappleCooldown: 3
   lr: {fileID: 1861120196}
-  RightHand: {fileID: 0}
+  rightHand: {fileID: 2049837580}
   _camController: {fileID: 848772610}
 --- !u!114 &1020113521 stripped
 MonoBehaviour:
@@ -1301,9 +1301,9 @@ MonoBehaviour:
   dropPos: {fileID: 85487243}
   holdingObj: 0
   heldObj: {fileID: 0}
-  lerpSpeed: 10
+  lerpSpeed: 25
   _camController: {fileID: 848772610}
-  leftHand: {fileID: 0}
+  leftHand: {fileID: 1119059851}
   _torso: {fileID: 1020113521}
 --- !u!1 &1119059849
 GameObject:
@@ -2596,7 +2596,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1494828372, guid: 5ba0e91dac4b3e9458605a0e87f75007, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1b01da601a3b5c648a36c4fffb713d4e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2888,9 +2888,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1246765495}
     - target: {fileID: 7267843412038845214, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
+      propertyPath: leftHand
+      value: 
+      objectReference: {fileID: 1119059851}
+    - target: {fileID: 7267843412038845214, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
       propertyPath: grabRange
       value: 1.5
       objectReference: {fileID: 0}
+    - target: {fileID: 7267843412038845214, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
+      propertyPath: rightHand
+      value: 
+      objectReference: {fileID: 2049837580}
     - target: {fileID: 7267843412038845214, guid: 3d6ea76ec5b95fe46be7822805fa1841, type: 3}
       propertyPath: maxGrabDistance
       value: 7

@@ -65,10 +65,12 @@ public class Grab : MonoBehaviour
         if (holdingObj && heldObj != null)
         {
             _camController.verticalMinAngle = 40f;
+            leftHand.SetBool("Holding", true);
         }
         else
         {
             _camController.verticalMinAngle = origVertMinAngle;
+            leftHand.SetBool("Holding", false);
         }
     }
 

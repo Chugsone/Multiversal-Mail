@@ -19,7 +19,7 @@ public class Grapple : MonoBehaviour
     private Vector3 _grapplePoint;
 
     public LineRenderer lr;
-    public Animator RightHand;
+    public Animator rightHand;
     public FirstPersonCam _camController;
     private InputSystem_Actions _controls;
 
@@ -52,7 +52,7 @@ public class Grapple : MonoBehaviour
     {
         if (_grappling)
         {
-            lr.SetPosition(0, transform.position);
+            //lr.SetPosition(0, transform.position);
         }
     }
 
@@ -64,6 +64,7 @@ public class Grapple : MonoBehaviour
         _grappling = true;
         //_freeze = true;
 
+        rightHand.Play("StartGrapple", 0, 0f);
         RaycastHit hit;
         if (Physics.Raycast(transform.position, camera.transform.forward, out hit, maxGrappleDistance, grappleable))
         {
@@ -77,8 +78,8 @@ public class Grapple : MonoBehaviour
             StopGrapple();
         }
 
-        lr.enabled = true;
-        lr.SetPosition(1, _grapplePoint);             
+        //lr.enabled = true;
+        //lr.SetPosition(1, _grapplePoint);             
     }
 
     public void ExecuteGrapple()
@@ -113,6 +114,6 @@ public class Grapple : MonoBehaviour
 
         grappleCDTimer = grappleCooldown;
 
-        lr.enabled = false;
+        //lr.enabled = false;
     }
 }
