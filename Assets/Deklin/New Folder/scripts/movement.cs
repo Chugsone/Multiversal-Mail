@@ -33,6 +33,7 @@ public class movement : MonoBehaviour
     public CinemachineCamera sideScrollerCam;
     public Animator animator;
     private Vector3 lastDirection;
+    public AudioSource walkSound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -49,6 +50,10 @@ public class movement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+      
+        
+
+        
         if (camControl.GetComponent<FirstPersonCam>().IsFisrstPerson)
         {
             canMove = false;
@@ -146,7 +151,7 @@ public class movement : MonoBehaviour
                 }
 
                 rb.AddForce(movementtttt * accelerate);
-
+               
                 rb.linearVelocity = new Vector3
                 (
                    Mathf.Clamp(rb.linearVelocity.x, -topSpeed, topSpeed),
@@ -179,6 +184,7 @@ public class movement : MonoBehaviour
         {
             if (MovementSwitch == true)
             {
+                
                 moveHorizontal = ctx.ReadValue<Vector2>().x;
                 moveVertical = ctx.ReadValue<Vector2>().y;
 
@@ -234,6 +240,11 @@ public class movement : MonoBehaviour
         }
        
     }
+    //IEnumerator walksounds()
+    //{
+    //    yield return new WaitForSeconds(1);
+    //    walkSound.Play();
+    //}
     void OnCollisionEnter(Collision collision)
     {
 
