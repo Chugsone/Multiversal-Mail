@@ -15,7 +15,7 @@ public class dash : MonoBehaviour
     public GameObject trail;
     public ParticleSystem Funnalpartical;
     public Animator animator;
-
+    public AudioSource dashSound;
     private Vector3 lastDirection;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -38,7 +38,7 @@ public class dash : MonoBehaviour
         if (candash == true && ctx.performed && GetComponent<movement>().IsGrounded == false)
         {
             Vector3 dashDirection;
-
+            dashSound.Play();
             if (GetComponent<movement>().clamping == true)
             {
                 dashing = true;
