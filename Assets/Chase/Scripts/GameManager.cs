@@ -1,5 +1,7 @@
+using NUnit.Framework.Constraints;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -15,7 +17,7 @@ public class GameManager : MonoBehaviour
     [Header("Game Objects")]
     [SerializeField] private Tile tilePrefab;
     [SerializeField] private Transform gameArea;
-
+    [SerializeField] private GameObject playButton;
     [Header("Audio & Timing Setup")]
     [SerializeField] private float duration = 0.3f; 
     [SerializeField] private AudioSource audioSource;
@@ -29,6 +31,9 @@ public class GameManager : MonoBehaviour
     }
 
     private GameMode gameMode = GameMode.None;
+
+    private List<int> levelTiles;
+    private int curentIndex;
 
     private void Start()
     {
@@ -51,8 +56,6 @@ public class GameManager : MonoBehaviour
                 tile[index].transform.localPosition = new Vector3(colStart + col, rowStart - row, 0f);
             }
         }
-        float scale = 68f / numRows;
-        gameArea.localScale = Vector3.one * scale;
 
         gameMode = GameMode.Menu;
         StartCoroutine(MenuTileAnimation());
@@ -91,5 +94,37 @@ public class GameManager : MonoBehaviour
         double currentTime = AudioSettings.dspTime;
         audioSource.PlayScheduled(currentTime);
         audioSource.SetScheduledEndTime(currentTime + duration);
+    }
+
+    public void Play()
+    {
+        playButton.SetActive(false);
+
+        StopCoroutine(MenuTileAnimation());
+
+        levelTiles = new()
+        {
+            Random.Range(0, numTiles),
+            Random.Range(0, numTiles),
+            Random.Range(0, numTiles)
+        };
+
+        StartCoroutine(PlaySequence());
+    }
+
+    private IEnumerator PlaySequence()
+    {
+        gameMode = GameMode.Listening;
+
+        yield return new WaitForSeconds(2f);
+
+        foreach (int index in levelTiles)
+        {
+            PlayTone(index);
+            yield return FlashTile(index);
+            yield return new WaitForSeconds(duration);
+        }
+        curentIndex = 0;
+        gameMode = GameMode.Playing;
     }
 }
