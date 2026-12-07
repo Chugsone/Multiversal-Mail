@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class dash : MonoBehaviour
@@ -13,6 +14,9 @@ public class dash : MonoBehaviour
     public Rigidbody rb;
     public GameObject trail;
     public ParticleSystem Funnalpartical;
+    public Animator animator;
+
+    private Vector3 lastDirection;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -24,27 +28,56 @@ public class dash : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        if (GetComponent<movement>().movementtttt.sqrMagnitude > 0.01f)
+        {
+            lastDirection = new Vector3(GetComponent<movement>().movementtttt.x, 0f, GetComponent<movement>().movementtttt.z);
+        }
     }
     public void dodash(InputAction.CallbackContext ctx)
     {
         if (candash == true && ctx.performed && GetComponent<movement>().IsGrounded == false)
         {
-            dashing = true;
-            Vector3 dashDirection = Camera.main.transform.forward;
-            dashDirection.y = 0;
-            if (dashing)
+            Vector3 dashDirection;
+
+            if (GetComponent<movement>().clamping == true)
             {
-                trail.SetActive(true);
-                Funnalpartical.Emit(20);
+                dashing = true;
+                animator.SetBool("Dashing", true);
+                dashDirection = lastDirection;
+                dashDirection.y = 0;
+                if (dashing)
+                {
+                    trail.SetActive(true);
+                    Funnalpartical.Emit(20);                  
 
-                Vector3 position = transform.position + Camera.main.transform.forward * 2;
-                position.y = transform.position.y;
+                    Vector3 position = transform.position + Camera.main.transform.forward * 2;
+                    position.y = transform.position.y;
 
-                Vector3 rotation = Camera.main.transform.rotation.eulerAngles;
-                rotation.x = 0;
-                rotation.z = 0;
+                    Vector3 rotation = Camera.main.transform.rotation.eulerAngles;
+                    rotation.x = 0;
+                    rotation.z = 0;
+                }
             }
+            else
+            {
+                dashing = true;
+                animator.SetBool("Dashing", true);
+                dashDirection = Camera.main.transform.forward;
+                dashDirection.y = 0;
+                if (dashing)
+                {
+                    trail.SetActive(true);
+                    Funnalpartical.Emit(20);
+
+                    Vector3 position = transform.position + Camera.main.transform.forward * 2;
+                    position.y = transform.position.y;
+
+                    Vector3 rotation = Camera.main.transform.rotation.eulerAngles;
+                    rotation.x = 0;
+                    rotation.z = 0;
+                }
+            }
+                
 
             rb.AddForce(dashDirection * dashSpeed, ForceMode.VelocityChange);
             dashing = true;
@@ -61,7 +94,9 @@ public class dash : MonoBehaviour
         dashing = false;
         candash = false;
 
-        yield return new WaitForSeconds(3);
+        yield return new WaitForSeconds(dashcooldowntime/2);
+        animator.SetBool("Dashing", false);
+        yield return new WaitForSeconds(dashcooldowntime/2);
 
         candash = true;
     }

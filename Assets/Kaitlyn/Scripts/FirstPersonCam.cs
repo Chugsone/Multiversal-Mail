@@ -7,19 +7,26 @@ public class FirstPersonCam : MonoBehaviour
 {
     [Header("Target Refs")]
     [Space(3f)]
-    public Transform playerBody;
-    public TorsoMovement torso;
-    public movement Legs;
-
-    public Image crosshair;
-
+    public Transform playerBody;   
     public Transform firstPersonCam;
     [Space(5f)]
     public CinemachineCamera firstPerson;
     public CinemachineCamera sideScroller;
+
+    [Header("<size=12>Cam Switch</size>")]
+    [Space(3f)]
+    public TorsoMovement torso;
+    public GameObject torsoAnims;
+    public Image crosshair;
+    public Grab grab;
+    public Grapple grapple;
+    [Space(3f)]
+    public movement legs;
+    public dash dash;
+    public kick kick;
+
     private CinemachineBrain brain;
     [Space(5f)]
-
 
     [Header("Camera Settings")]
     [Space(3f)]
@@ -48,8 +55,14 @@ public class FirstPersonCam : MonoBehaviour
     void Awake()
     {
         brain = Camera.main.gameObject.GetComponent<CinemachineBrain>();
+
         torso = FindAnyObjectByType<TorsoMovement>();
-        Legs = FindAnyObjectByType<movement>();
+        grapple = torso.GetComponent<Grapple>();
+        grab = torso.GetComponent<Grab>();
+
+        legs = FindAnyObjectByType<movement>();
+        dash = legs.GetComponent<dash>();
+        kick = legs.GetComponent<kick>();
     }
 
     void Start()
@@ -70,17 +83,38 @@ public class FirstPersonCam : MonoBehaviour
 
         _xRotation = playerBody.eulerAngles.y;
 
-        if (crosshair != null)
+        if (firstPerson != null && sideScroller != null)
         {
-            if (torso.canMove)
+            if (CinemachineCore.IsLive(firstPerson))
             {
+                IsFisrstPerson = true;
+
                 crosshair.enabled = true;
+                torsoAnims.SetActive(true);
+                grab.enabled = true;
+                grapple.enabled = true;
+
+                legs.canMove = false;
+                dash.enabled = false;
+                kick.enabled = false;
+
             }
-            else
+            else if (CinemachineCore.IsLive(sideScroller))
             {
+                IsFisrstPerson = false;
+
                 crosshair.enabled = false;
+                torsoAnims.SetActive(false);
+                grab.enabled = false;
+                grapple.enabled = false;
+
+                legs.canMove = true;
+                dash.enabled = true;
+                kick.enabled = true;
             }
         }
+
+        
     }
 
 
@@ -144,31 +178,69 @@ public class FirstPersonCam : MonoBehaviour
 
     public void CamSwitch()
     {
-        if(firstPerson != null && sideScroller != null)
+        if(torso == null || legs == null)
+        {
+            torso = FindAnyObjectByType<TorsoMovement>();
+            grab = torso.GetComponent<Grab>();
+            grapple = torso.GetComponent<Grapple>();
+
+            legs = FindAnyObjectByType<movement>();
+            dash = legs.GetComponent<dash>();
+            kick = legs.GetComponent<kick>();
+
+        }
+
+        if (firstPerson != null && sideScroller != null)
         {
             if(CinemachineCore.IsLive(firstPerson))
             {
                 firstPerson.Priority = 0;
                 sideScroller.Priority = 10;
 
+                #region Legs
+                legs.canMove = true;
+                dash.enabled = true;
+                kick.enabled = true;
+                #endregion
+
+                #region Torso
                 torso.canMove = false;
-                Legs.canMove = true;
                 if(crosshair != null)
                 {
                     crosshair.enabled = false;
                 }
+                if (torsoAnims != null)
+                {
+                    torsoAnims.SetActive(false);
+                }
+                grab.enabled = false;
+                grapple.enabled = false;
+                #endregion
             }
             else if (CinemachineCore.IsLive(sideScroller))
             {
                 firstPerson.Priority = 10;
                 sideScroller.Priority = 0;
 
+                #region Legs
+                legs.canMove = false;
+                dash.enabled = false;
+                kick.enabled = false;
+                #endregion
+
+                #region Torso
                 torso.canMove = true;
-                Legs.canMove = false;
                 if (crosshair != null)
                 {
                     crosshair.enabled = true;
                 }
+                if (torsoAnims != null)
+                {
+                    torsoAnims.SetActive(true);
+                }
+                grab.enabled = true;
+                grapple.enabled = true;
+                #endregion
             }
         }
     }

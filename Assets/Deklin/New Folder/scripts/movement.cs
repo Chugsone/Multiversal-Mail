@@ -1,4 +1,6 @@
 using System.Collections;
+using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,14 +8,21 @@ public class movement : MonoBehaviour
 {
     public float accelerate = 200f;
     public bool canMove;
+
     public GameObject camera;
     public bool camOn;
+
     public float topSpeed = 14;
     public Rigidbody rb;
+
     public bool IsGrounded;
     public bool canjump;
     public float jumpforce = 10f;
+
     public bool clamping;
+    [Tooltip("If true only move along Z-axis, if false, the X-axis.")]
+    public bool clampedX; // clamping x makes you walk with w and s
+
     public bool MovementSwitch;
     public bool Running;
     public bool Walk;
@@ -21,6 +30,9 @@ public class movement : MonoBehaviour
     private float moveHorizontal;
     private float moveVertical;
     public GameObject camControl;
+    public CinemachineCamera sideScrollerCam;
+    public Animator animator;
+    private Vector3 lastDirection;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -46,8 +58,7 @@ public class movement : MonoBehaviour
             canMove = true;
         }
 
-
-        if (camOn == false)
+        if (camOn == false && camera != null)
         {
             camera.SetActive(false);
         }
@@ -55,11 +66,87 @@ public class movement : MonoBehaviour
         {
             camera.SetActive(true);
         }
+
         if(canMove == true)
         {
-            rb.AddForce(movementtttt * accelerate);
+            if (GetComponent<movement>().movementtttt.sqrMagnitude > 0.01f)
+            {
+                lastDirection = new Vector3(GetComponent<movement>().movementtttt.x, 0f, GetComponent<movement>().movementtttt.z);
+            }
+
+            #region Animator Stuff
+            if (clampedX)
+            {
+                if(lastDirection.z > 0)
+                {
+                    animator.GetComponent<SpriteRenderer>().flipX = false;
+                }
+                else if (lastDirection.z < 0)
+                {
+                    animator.GetComponent<SpriteRenderer>().flipX = true;
+                }
+                else 
+                {
+                    animator.GetComponent<SpriteRenderer>().flipX = false;
+                }
+            }
+            else
+            {
+                if (lastDirection.x > 0)
+                {
+                    animator.GetComponent<SpriteRenderer>().flipX = false;
+                }
+                else if (lastDirection.x < 0)
+                {
+                    animator.GetComponent<SpriteRenderer>().flipX = true;
+                }
+                else
+                {
+                    animator.GetComponent<SpriteRenderer>().flipX = false;
+                }
+            }
+
+            if (IsGrounded)
+            {
+                animator.SetBool("isGrounded", true);
+            }
+            else
+            {
+                animator.SetBool("isGrounded", false);
+            }
+
+            if (movementtttt.sqrMagnitude > 0.01f)
+            {
+                animator.SetBool("Running", true);
+            }
+            else
+            {
+                animator.SetBool("Running", false);
+            }
+            #endregion
+
             if (clamping)
             {
+
+                if (clampedX)
+                {
+                    movementtttt.x = 0;
+
+                    sideScrollerCam.transform.rotation = Quaternion.Euler(1.5f, -90, 0);
+                    sideScrollerCam.GetComponent<CinemachinePositionComposer>().TargetOffset = new Vector3(0, 2.2f, 5.5f);
+                    animator.transform.rotation = Quaternion.Euler(0, -90, 0);
+                }
+                else
+                {
+                    movementtttt.z = 0;
+
+                    sideScrollerCam.transform.rotation = Quaternion.Euler(1.5f, 0, 0);
+                    sideScrollerCam.GetComponent<CinemachinePositionComposer>().TargetOffset = new Vector3(5.5f, 2.2f, 0);
+                    animator.transform.rotation = Quaternion.Euler(0, 0, 0);
+                }
+
+                rb.AddForce(movementtttt * accelerate);
+
                 rb.linearVelocity = new Vector3
                 (
                    Mathf.Clamp(rb.linearVelocity.x, -topSpeed, topSpeed),
@@ -67,10 +154,22 @@ public class movement : MonoBehaviour
                    Mathf.Clamp(rb.linearVelocity.z, -topSpeed, topSpeed)
                 );
             }
-            Vector3 Direction = Camera.main.transform.forward;
-            Direction.y = 0;
+            else
+            {
+                rb.AddForce(movementtttt * accelerate);
 
-            transform.forward = Direction;
+                rb.linearVelocity = new Vector3
+                (
+                   Mathf.Clamp(rb.linearVelocity.x, -topSpeed, topSpeed),
+                    Mathf.Clamp(rb.linearVelocity.y, -topSpeed, topSpeed),
+                   Mathf.Clamp(rb.linearVelocity.z, -topSpeed, topSpeed)
+                );
+
+                Vector3 Direction = Camera.main.transform.forward;
+                Direction.y = 0;
+
+                transform.forward = Direction;
+            }
         }
      
     }
@@ -93,7 +192,8 @@ public class movement : MonoBehaviour
     public void jump (InputAction.CallbackContext ctx)
     {
         if(IsGrounded == true && canMove==true && ctx.performed) 
-        { 
+        {
+            animator.SetTrigger("Jump");
             rb.AddForce(Vector3.up * jumpforce, ForceMode.Impulse);
             IsGrounded = false;
             StartCoroutine(canjumpcooldown());
