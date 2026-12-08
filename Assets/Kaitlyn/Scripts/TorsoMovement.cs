@@ -85,7 +85,13 @@ public class TorsoMovement : MonoBehaviour
             _camController.SetDefaultRotation();
             if (isClimbing)
             {
-                _camController.horizontalDeadzoneAngle = 50f;
+                _camController.horizontalDeadzoneAngle = 45f;
+
+                leftHand.SetBool("Climbing", true);
+                rightHand.SetBool("Climbing", true);
+
+                leftHand.SetBool("Walled", false);
+                rightHand.SetBool("Walled", false);
             }
             else
             {
@@ -93,6 +99,13 @@ public class TorsoMovement : MonoBehaviour
 
                 leftHand.SetBool("Walking", true);
                 rightHand.SetBool("Walking", true);
+
+
+                leftHand.SetBool("Climbing", false);
+                rightHand.SetBool("Climbing", false);
+
+                leftHand.SetBool("Walled", false);
+                rightHand.SetBool("Walled", false);
             }
         };
         _controls.Player.Move.canceled += ctx =>
@@ -102,7 +115,13 @@ public class TorsoMovement : MonoBehaviour
 
             if (isClimbing)
             {
-                _camController.horizontalDeadzoneAngle = 50f;
+                _camController.horizontalDeadzoneAngle = 45f;
+
+                leftHand.SetBool("Walking", false);
+                rightHand.SetBool("Walking", false);
+
+                leftHand.SetBool("Walled", true);
+                rightHand.SetBool("Walled", true);
             }
             else
             {
@@ -110,6 +129,9 @@ public class TorsoMovement : MonoBehaviour
 
                 leftHand.SetBool("Walking", false);
                 rightHand.SetBool("Walking", false);
+
+                leftHand.SetBool("Walled", false);
+                rightHand.SetBool("Walled", false);
             }       
         };
         #endregion       
@@ -155,7 +177,7 @@ public class TorsoMovement : MonoBehaviour
 
         if (isClimbing)
         {
-            _camController.horizontalDeadzoneAngle = 50f;
+            _camController.horizontalDeadzoneAngle = 45f;
         }
 
         GameObject camera = _camController.gameObject;
@@ -181,10 +203,37 @@ public class TorsoMovement : MonoBehaviour
             {
                 moveDirection = (up * _moveInput.y) + (right * _moveInput.x);
             }
+
+            if(moveDirection.sqrMagnitude > 0.01f)
+            {
+                leftHand.SetBool("Climbing", true);
+                rightHand.SetBool("Climbing", true);
+
+                leftHand.SetBool("Walking", false);
+                rightHand.SetBool("Walking", false);
+            }
+            else
+            {
+                leftHand.SetBool("Climbing", false);
+                rightHand.SetBool("Climbing", false);
+            }
         }
         else
         {
             moveDirection = (forward * _moveInput.y) + (right * _moveInput.x);
+
+            if (moveDirection.sqrMagnitude > 0.01f)
+            {
+                leftHand.SetBool("Walking", true);
+                rightHand.SetBool("Walking", true);
+                leftHand.SetBool("Climbing", false);
+                rightHand.SetBool("Climbing", false);
+            }
+            else
+            {
+                leftHand.SetBool("Walking", false);
+                rightHand.SetBool("Walking", false);
+            }
         }
 
         #region direction

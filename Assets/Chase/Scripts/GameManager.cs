@@ -104,9 +104,9 @@ public class GameManager : MonoBehaviour
 
         levelTiles = new()
         {
-            Random.Range(0, numTiles),
-            Random.Range(0, numTiles),
-            Random.Range(0, numTiles)
+            //Random.Range(0, numTiles),
+            //Random.Range(0, numTiles),
+            //Random.Range(0, numTiles)
         };
 
         StartCoroutine(PlaySequence());
