@@ -80,8 +80,35 @@ public class GameManager : MonoBehaviour
 
     public void PlayLightAndTone(int index)
     {
-        StartCoroutine(FlashTile(index));
-        PlayTone(index);
+        if (gameMode == GameMode.Playing)
+        {
+            StartCoroutine(FlashTile(index));
+            if (index == levelTiles[curentIndex])
+            {
+                PlayTone(index);
+                curentIndex++;
+                if(curentIndex == levelTiles.Count)
+                {
+                    levelTiles.Add(UnityEngine.Random.Range(0, numTiles));
+                    StartCoroutine(PlaySequence());
+                }
+            }
+            else
+            {
+                Debug.Log($"you got to level {levelTiles.Count - 2}");
+                gameMode = GameMode.Menu;
+                playButton.SetActive(true);
+                PlayErrorTone();
+            }
+        }
+    }
+
+    private void PlayErrorTone()
+    {
+        audioSource.pitch = 0.05f;
+        double currentTime = AudioSettings.dspTime;
+        audioSource.PlayScheduled(currentTime);
+        audioSource.SetScheduledEndTime(currentTime + 3 * duration);
     }
 
     private void PlayTone(int index)
@@ -104,9 +131,9 @@ public class GameManager : MonoBehaviour
 
         levelTiles = new()
         {
-            //Random.Range(0, numTiles),
-            //Random.Range(0, numTiles),
-            //Random.Range(0, numTiles)
+            UnityEngine.Random.Range(0, numTiles),
+            UnityEngine.Random.Range(0, numTiles),
+            UnityEngine.Random.Range(0, numTiles)
         };
 
         StartCoroutine(PlaySequence());
