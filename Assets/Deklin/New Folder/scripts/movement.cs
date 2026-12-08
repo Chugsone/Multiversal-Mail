@@ -54,7 +54,7 @@ public class movement : MonoBehaviour
         
 
         
-        if (camControl.GetComponent<FirstPersonCam>().IsFisrstPerson)
+        if (camControl.GetComponent<FirstPersonCam>().isFirstPerson)
         {
             canMove = false;
         }

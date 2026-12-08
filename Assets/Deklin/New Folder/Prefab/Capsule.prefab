@@ -28,8 +28,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1681838910963470604}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.049681265, y: 0.9320745, z: -0.14018314, w: -0.3303296}
-  m_LocalPosition: {x: 5.991248, y: 2.9281049, z: 7.3909454}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.90073, y: 2.2779999, z: -14.67049}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5219,9 +5219,9 @@ GameObject:
   - component: {fileID: 5502499600834299009}
   - component: {fileID: 35282792877421774}
   - component: {fileID: 5342188243047552814}
+  - component: {fileID: 6074087765054267730}
   - component: {fileID: 5496048713686350957}
   - component: {fileID: 1059166121680821881}
-  - component: {fileID: 6074087765054267730}
   - component: {fileID: 7746160407361090265}
   m_Layer: 6
   m_Name: Capsule
@@ -5356,50 +5356,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
---- !u!114 &5496048713686350957
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6854822303190225649}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61c7c035245ba7f49b404d4e6628437e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::movement
-  accelerate: 50
-  topSpeed: 22
-  rb: {fileID: 5342188243047552814}
-  IsGrounded: 0
-  canjump: 1
-  jumpforce: 10
-  clamping: 1
-  MovementSwitch: 1
-  Running: 0
-  Walk: 1
-  movementtttt: {x: 0, y: 0, z: 0}
---- !u!114 &1059166121680821881
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6854822303190225649}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b594c5898aa2a2428b3c4028a32c54c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::dash
-  candash: 1
-  dashing: 0
-  dashSpeed: 100
-  dashcooldowntime: 3
-  hitwall: 3
-  player: {fileID: 6854822303190225649}
-  rb: {fileID: 5342188243047552814}
-  trail: {fileID: 4041987085318266185}
-  Funnalpartical: {fileID: 4439972418155297025}
 --- !u!114 &6074087765054267730
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5578,6 +5534,60 @@ MonoBehaviour:
   m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 6587404987253453759}
+--- !u!114 &5496048713686350957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6854822303190225649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61c7c035245ba7f49b404d4e6628437e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::movement
+  accelerate: 50
+  canMove: 0
+  camera: {fileID: 0}
+  camOn: 0
+  topSpeed: 22
+  rb: {fileID: 5342188243047552814}
+  IsGrounded: 0
+  canjump: 1
+  jumpforce: 10
+  clamping: 1
+  clampedX: 0
+  MovementSwitch: 1
+  Running: 0
+  Walk: 1
+  movementtttt: {x: 0, y: 0, z: 0}
+  camControl: {fileID: 0}
+  sideScrollerCam: {fileID: 0}
+  animator: {fileID: 0}
+  walkSound: {fileID: 0}
+--- !u!114 &1059166121680821881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6854822303190225649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b594c5898aa2a2428b3c4028a32c54c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::dash
+  candash: 1
+  dashing: 0
+  dashSpeed: 100
+  dashcooldowntime: 3
+  hitwall: 3
+  player: {fileID: 6854822303190225649}
+  rb: {fileID: 5342188243047552814}
+  trail: {fileID: 4041987085318266185}
+  Funnalpartical: {fileID: 4439972418155297025}
+  animator: {fileID: 0}
+  dashSound: {fileID: 0}
 --- !u!114 &7746160407361090265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5596,6 +5606,7 @@ MonoBehaviour:
   scale: 1
   CanAttack: 1
   attacking: 0
+  animator: {fileID: 0}
 --- !u!1 &7648861706213218575
 GameObject:
   m_ObjectHideFlags: 0

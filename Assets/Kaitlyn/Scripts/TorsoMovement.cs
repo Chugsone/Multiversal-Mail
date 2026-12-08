@@ -166,7 +166,7 @@ public class TorsoMovement : MonoBehaviour
     
     void Update()
     {       
-        if (_camController.IsFisrstPerson)
+        if (_camController.isFirstPerson)
         {
             canMove = true;
         }

@@ -45,7 +45,7 @@ public class FirstPersonCam : MonoBehaviour
 
     [Space(4f)]
     public bool isLocked;
-    public bool IsFisrstPerson; 
+    public bool isFirstPerson; 
 
     private float _yRotation = 0f; // left and right
     private float _xRotation = 0f; // up and down
@@ -56,11 +56,11 @@ public class FirstPersonCam : MonoBehaviour
     {
         brain = Camera.main.gameObject.GetComponent<CinemachineBrain>();
 
-        torso = FindAnyObjectByType<TorsoMovement>();
+        torso = GameObject.FindGameObjectWithTag("Torso").GetComponent<TorsoMovement>();
         grapple = torso.GetComponent<Grapple>();
         grab = torso.GetComponent<Grab>();
 
-        legs = FindAnyObjectByType<movement>();
+        legs = GameObject.FindGameObjectWithTag("Legs").GetComponent<movement>();
         dash = legs.GetComponent<dash>();
         kick = legs.GetComponent<kick>();
     }
@@ -87,7 +87,7 @@ public class FirstPersonCam : MonoBehaviour
         {
             if (CinemachineCore.IsLive(firstPerson))
             {
-                IsFisrstPerson = true;
+                isFirstPerson = true;
 
                 crosshair.enabled = true;
                 torsoAnims.SetActive(true);
@@ -101,7 +101,7 @@ public class FirstPersonCam : MonoBehaviour
             }
             else if (CinemachineCore.IsLive(sideScroller))
             {
-                IsFisrstPerson = false;
+                isFirstPerson = false;
 
                 crosshair.enabled = false;
                 torsoAnims.SetActive(false);
@@ -124,11 +124,11 @@ public class FirstPersonCam : MonoBehaviour
         {
             if (CinemachineCore.IsLive(firstPerson))
             {
-                IsFisrstPerson = true;
+                isFirstPerson = true;
             }
             else if (CinemachineCore.IsLive(sideScroller))
             {
-                IsFisrstPerson = false;
+                isFirstPerson = false;
             }
         }
         if (isLocked)

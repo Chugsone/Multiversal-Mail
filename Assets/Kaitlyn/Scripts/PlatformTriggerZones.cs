@@ -16,7 +16,7 @@ public class PlatformTriggerZones : MonoBehaviour
 
     void OnTriggerEnter(Collider collider)
     {
-        if (collider.CompareTag("Player"))
+        if (collider.CompareTag("Torso") || collider.CompareTag("Legs"))
         {
             collider.transform.SetParent(this.transform);
         }
@@ -24,7 +24,7 @@ public class PlatformTriggerZones : MonoBehaviour
 
     void OnTriggerExit(Collider collider)
     {
-        if (collider.CompareTag("Player"))
+        if (collider.CompareTag("Torso") || collider.CompareTag("Legs"))
         {
             collider.transform.SetParent(null);
         }

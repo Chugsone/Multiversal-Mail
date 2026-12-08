@@ -33,12 +33,10 @@ public class combine : MonoBehaviour
     {
         if (ctx.performed)
         {
-            Vector3 position = transform.position + Camera.main.transform.forward * 2;
+            Vector3 position = transform.position; //+ Camera.main.transform.forward * 2
             position.y = transform.position.y;
 
-            Vector3 rotation = Camera.main.transform.rotation.eulerAngles;
-            rotation.x = 0;
-            rotation.z = 0;
+            Vector3 rotation = Vector3.zero;
 
 
             GameObject hit = Instantiate(hitbox, position, Quaternion.Euler(rotation));
@@ -46,10 +44,10 @@ public class combine : MonoBehaviour
 
             if (!torso && !legs)
             {
-                Vector3 positionCombine = transform.position + Camera.main.transform.forward * 2;
+                Vector3 positionCombine = transform.position;
                 positionCombine.y = transform.position.y;
 
-                Vector3 rotationCombine = Camera.main.transform.rotation.eulerAngles;
+                Vector3 rotationCombine = Vector3.zero;
                 rotationCombine.x = 0;
                 rotationCombine.z = 0;
 

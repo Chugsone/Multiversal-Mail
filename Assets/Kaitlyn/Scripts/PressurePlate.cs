@@ -49,7 +49,7 @@ public class PressurePlate : MonoBehaviour
         {
             Triggered();
         }
-        else if (collider.CompareTag("Player") && !triggredByObject)
+        else if ((collider.CompareTag("Torso") || collider.CompareTag("Legs")) && !triggredByObject)
         {
             Triggered();
         }
