@@ -28,13 +28,15 @@ public class movement : MonoBehaviour
     public bool Walk;
     public Vector3 movementtttt;
     private float moveHorizontal;
+    public bool moving;
     private float moveVertical;
     public GameObject camControl;
     public CinemachineCamera sideScrollerCam;
     public Animator animator;
     private Vector3 lastDirection;
     public AudioSource walkSound;
-
+    public float timeTillSound =0.4f;
+ 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -50,7 +52,17 @@ public class movement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-      
+        if (moving == true)
+        {
+            timeTillSound -= Time.deltaTime;
+
+            if (timeTillSound < 0)
+            {
+                walkSound.Play();
+                timeTillSound = 0.4f;
+            }
+            
+        } 
         
 
         
@@ -184,15 +196,21 @@ public class movement : MonoBehaviour
         {
             if (MovementSwitch == true)
             {
-                
+                moving = true;
                 moveHorizontal = ctx.ReadValue<Vector2>().x;
                 moveVertical = ctx.ReadValue<Vector2>().y;
+                if(moveHorizontal == 0 && moveVertical == 0)
+                {
+                    moving = false;
+                }
 
                 movementtttt = transform.right * moveHorizontal + transform.forward * moveVertical;
                 movementtttt.y = 0;
 
             }
+            
         }
+       
        
     }
     public void jump (InputAction.CallbackContext ctx)
