@@ -67,7 +67,7 @@ public class PressurePlate : MonoBehaviour
             Debug.Log("oh my gya oly shi");
             Untriggered();
         }
-        else if (collider.CompareTag("Player") && !triggredByObject)
+        else if ((collider.CompareTag("Torso") || collider.CompareTag("Legs")) && !triggredByObject)
         {
             Untriggered();
         }

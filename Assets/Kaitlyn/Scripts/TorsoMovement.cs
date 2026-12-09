@@ -47,6 +47,7 @@ public class TorsoMovement : MonoBehaviour
     public FirstPersonCam _camController;
     public Animator leftHand;
     public Animator rightHand;
+    public GameObject nonactiveTorsoSprite;
     private Grab _grab;
     [HideInInspector]public InputSystem_Actions _controls; // ignore the green trus
     private Vector2 _moveInput;
@@ -161,7 +162,8 @@ public class TorsoMovement : MonoBehaviour
 
     void Start()
     {
-
+        if (nonactiveTorsoSprite != null)
+            nonactiveTorsoSprite.SetActive(false);
     }
     
     void Update()
@@ -169,10 +171,14 @@ public class TorsoMovement : MonoBehaviour
         if (_camController.isFirstPerson)
         {
             canMove = true;
+            if (nonactiveTorsoSprite != null)
+                nonactiveTorsoSprite.SetActive(false);
         }
         else
         {
             canMove = false;
+            if (nonactiveTorsoSprite != null)
+                nonactiveTorsoSprite.SetActive(true);
         }      
 
         if (isClimbing)
