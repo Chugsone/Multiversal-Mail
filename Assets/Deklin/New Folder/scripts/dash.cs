@@ -12,17 +12,17 @@ public class dash : MonoBehaviour
     public float hitwall = 3f;
     public GameObject player;
     public Rigidbody rb;
-    public GameObject trail;
     public ParticleSystem Funnalpartical;
     public Animator animator;
     public AudioSource dashSound;
     private Vector3 lastDirection;
+    public Animator thruster;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        trail.SetActive(false);
+        thruster.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
@@ -41,13 +41,16 @@ public class dash : MonoBehaviour
             dashSound.Play();
             if (GetComponent<movement>().clamping == true)
             {
+                thruster.gameObject.SetActive(true);
                 dashing = true;
+                thruster.SetTrigger("thruster on");
+                thruster.gameObject.SetActive(false);
                 animator.SetBool("Dashing", true);
                 dashDirection = lastDirection;
                 dashDirection.y = 0;
                 if (dashing)
                 {
-                    trail.SetActive(true);
+                    
                     Funnalpartical.Emit(20);                  
 
                     Vector3 position = transform.position + Camera.main.transform.forward * 2;
@@ -66,7 +69,7 @@ public class dash : MonoBehaviour
                 dashDirection.y = 0;
                 if (dashing)
                 {
-                    trail.SetActive(true);
+                  
                     Funnalpartical.Emit(20);
 
                     Vector3 position = transform.position + Camera.main.transform.forward * 2;
@@ -112,7 +115,7 @@ public class dash : MonoBehaviour
         dashing = false;
         GetComponent<movement>().MovementSwitch = true;
         yield return new WaitForSeconds(0.50f);
-        trail.SetActive(false);
+        
 
     }
 }
