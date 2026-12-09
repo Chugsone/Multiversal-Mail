@@ -8,6 +8,9 @@ public class PressurePlate : MonoBehaviour
 
     [Tooltip("If false this will be triggered by the player.")]
     public bool triggredByObject;
+    public bool needsSpecificObject;
+    public GameObject specificObject;
+
     [Tooltip("Should be used for bools. Make sure target bool is public and is a property (has {get, set} after it).")]
     public UnityEvent onTriggered;
     public UnityEvent onUntriggered;
@@ -47,7 +50,21 @@ public class PressurePlate : MonoBehaviour
     {
         if (collider.CompareTag("Object") && triggredByObject)
         {
-            Triggered();
+            if (needsSpecificObject)
+            {
+                if(collider.gameObject == specificObject)
+                {
+                    Triggered();
+                }
+                else
+                {
+                    return;
+                }
+            }
+            else
+            {
+                Triggered();
+            }
         }
         else if ((collider.CompareTag("Torso") || collider.CompareTag("Legs")) && !triggredByObject)
         {
@@ -61,11 +78,23 @@ public class PressurePlate : MonoBehaviour
 
     void HandleExit(Collider collider)
     {
-        Debug.Log("grunk");
         if (collider.CompareTag("Object") && triggredByObject)
         {
-            Debug.Log("oh my gya oly shi");
-            Untriggered();
+            if (needsSpecificObject)
+            {
+                if (collider.gameObject == specificObject)
+                {
+                    Untriggered();
+                }
+                else
+                {
+                    return;
+                }
+            } 
+            else
+            {
+                Untriggered();
+            }
         }
         else if ((collider.CompareTag("Torso") || collider.CompareTag("Legs")) && !triggredByObject)
         {

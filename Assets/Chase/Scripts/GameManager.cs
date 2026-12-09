@@ -87,10 +87,28 @@ public class GameManager : MonoBehaviour
             {
                 PlayTone(index);
                 curentIndex++;
-                if(curentIndex == levelTiles.Count)
+                if (curentIndex == levelTiles.Count)
                 {
-                    levelTiles.Add(UnityEngine.Random.Range(0, numTiles));
-                    StartCoroutine(PlaySequence());
+                    if (levelTiles.Count >= 5)
+                    {
+                        Debug.Log("Sequence Completed! Hiding game board.");
+                        gameMode = GameMode.None;
+
+                        if (gameArea != null)
+                        {
+                            gameArea.gameObject.SetActive(false); 
+                        }
+
+                        if (playButton != null)
+                        {
+                            playButton.SetActive(true); 
+                        }
+                    }
+                    else
+                    {
+                        levelTiles.Add(UnityEngine.Random.Range(0, numTiles));
+                        StartCoroutine(PlaySequence());
+                    }
                 }
             }
             else
@@ -103,7 +121,9 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void PlayErrorTone()
+
+
+private void PlayErrorTone()
     {
         audioSource.pitch = 0.05f;
         double currentTime = AudioSettings.dspTime;

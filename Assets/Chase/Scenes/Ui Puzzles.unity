@@ -3662,8 +3662,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.0070496, y: 0.0088825}
-  m_SizeDelta: {x: 110.54, y: 111.79}
+  m_AnchoredPosition: {x: -36.314, y: -0.0000076294}
+  m_SizeDelta: {x: 72.627, y: 83.846}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1132837399
 MonoBehaviour:
@@ -3723,7 +3723,7 @@ MonoBehaviour:
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 25.8, y: 28}
+  m_CellSize: {x: 24.1, y: 28}
   m_Spacing: {x: 0, y: 0}
   m_Constraint: 0
   m_ConstraintCount: 2
@@ -3845,12 +3845,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 288cb79fff4832f46a3fdc407ef300fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  numRows: 4
-  numCols: 4
+  numRows: 3
+  numCols: 3
   tilePrefab: {fileID: 999596152380565876, guid: 63cf551ecaddd07438223b4bc57c5e83, type: 3}
   gameArea: {fileID: 1132837398}
   playButton: {fileID: 986502801}
-  duration: 0.5
+  duration: 0.25
   audioSource: {fileID: 1240824100}
 --- !u!82 &1240824100
 AudioSource:
