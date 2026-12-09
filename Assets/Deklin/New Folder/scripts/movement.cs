@@ -56,7 +56,7 @@ public class movement : MonoBehaviour
         {
             timeTillSound -= Time.deltaTime;
 
-            if (timeTillSound < 0)
+            if (timeTillSound < 0 && IsGrounded == true)
             {
                 walkSound.Play();
                 timeTillSound = 0.4f;
