@@ -150,7 +150,7 @@ public class movement : MonoBehaviour
                     movementtttt.x = 0;
 
                     sideScrollerCam.transform.rotation = Quaternion.Euler(1.5f, -90, 0);
-                    sideScrollerCam.GetComponent<CinemachinePositionComposer>().TargetOffset = new Vector3(0, 2.2f, 5.5f);
+                 
                     animator.transform.rotation = Quaternion.Euler(0, -90, 0);
                 }
                 else
@@ -158,7 +158,7 @@ public class movement : MonoBehaviour
                     movementtttt.z = 0;
 
                     sideScrollerCam.transform.rotation = Quaternion.Euler(1.5f, 0, 0);
-                    sideScrollerCam.GetComponent<CinemachinePositionComposer>().TargetOffset = new Vector3(5.5f, 2.2f, 0);
+                
                     animator.transform.rotation = Quaternion.Euler(0, 0, 0);
                 }
 
