@@ -498,6 +498,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 7c8aefe26a2872b49afb343274c467d1, type: 3}
+    - target: {fileID: 143141549702853689, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 2504523021163474935, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -662,13 +666,53 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6838465524592272326, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
+      propertyPath: Lookahead.Time
+      value: 0.524
+      objectReference: {fileID: 0}
+    - target: {fileID: 6838465524592272326, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
+      propertyPath: TargetOffset.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6838465524592272326, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
+      propertyPath: Lookahead.Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6838465524592272326, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
+      propertyPath: Composition.HardLimits.Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6838465524592272326, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
+      propertyPath: Composition.HardLimits.Offset.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086162573879284959, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7086162573879284959, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.461769
+      value: 2.2000313
       objectReference: {fileID: 0}
     - target: {fileID: 7086162573879284959, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9.9965725
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086162573879284959, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086162573879284959, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.0000015906991
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086162573879284959, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086162573879284959, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 9028973870647153744, guid: b1fd84de1a4b6b7439531c31f55602f3, type: 3}
       propertyPath: torso
@@ -2088,7 +2132,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: 100317802, guid: 81713767dd1dd5f4296be662da36b6af, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2684,7 +2728,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::camerabob
   hightmax: 0.1
-  hightfrequency: 7
+  hightfrequency: 8
   cm: {fileID: 1632486779}
   Cam: {fileID: 1632486775}
 --- !u!114 &1632486779 stripped

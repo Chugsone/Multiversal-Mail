@@ -32,19 +32,34 @@ public class dash : MonoBehaviour
         {
             lastDirection = new Vector3(GetComponent<movement>().movementtttt.x, 0f, GetComponent<movement>().movementtttt.z);
         }
+   
     }
     public void dodash(InputAction.CallbackContext ctx)
     {
+        if (thruster)
+        {
+            if (animator.GetComponent<SpriteRenderer>().flipX == false)
+            {
+                thruster.transform.localPosition = new Vector3(-0.16f, thruster.transform.localPosition.y, thruster.transform.localPosition.z);
+            }
+            else
+            {
+                thruster.transform.localPosition = new Vector3(0.16f, thruster.transform.localPosition.y, thruster.transform.localPosition.z);
+            }
+
+            thruster.GetComponent<SpriteRenderer>().flipX = animator.GetComponent<SpriteRenderer>().flipX;
+        }
         if (candash == true && ctx.performed && GetComponent<movement>().IsGrounded == false)
         {
             Vector3 dashDirection;
             dashSound.Play();
+            thruster.gameObject.SetActive(true);
             if (GetComponent<movement>().clamping == true)
             {
-                thruster.gameObject.SetActive(true);
+              
                 dashing = true;
                 thruster.SetTrigger("thruster on");
-                thruster.gameObject.SetActive(false);
+               
                 animator.SetBool("Dashing", true);
                 dashDirection = lastDirection;
                 dashDirection.y = 0;
@@ -59,6 +74,7 @@ public class dash : MonoBehaviour
                     Vector3 rotation = Camera.main.transform.rotation.eulerAngles;
                     rotation.x = 0;
                     rotation.z = 0;
+                   
                 }
             }
             else
@@ -85,6 +101,7 @@ public class dash : MonoBehaviour
             rb.AddForce(dashDirection * dashSpeed, ForceMode.VelocityChange);
             dashing = true;
             StartCoroutine(movementWallCooldown());
+           
             StartCoroutine(dashcooldown());
 
             dashDirection.x = 10;
@@ -99,6 +116,7 @@ public class dash : MonoBehaviour
 
         yield return new WaitForSeconds(dashcooldowntime/2);
         animator.SetBool("Dashing", false);
+        thruster.gameObject.SetActive(false);
         yield return new WaitForSeconds(dashcooldowntime/2);
 
         candash = true;

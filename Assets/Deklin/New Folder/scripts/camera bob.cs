@@ -18,7 +18,7 @@ public class camerabob : MonoBehaviour
     void Update()
     {
 
-        if (Cam)
+        if (Cam && FindAnyObjectByType<movement>().moving == true)
         {
             float y = Mathf.Sin(Time.time * hightfrequency) * hightmax;
             cm.TargetOffset.y = y;
