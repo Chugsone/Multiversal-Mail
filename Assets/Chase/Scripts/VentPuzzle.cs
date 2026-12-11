@@ -8,7 +8,6 @@ public class VentPuzzle : MonoBehaviour
 
     public void ButtonClicked()
     {
-        gameObject.SetActive(false);
 
         clickCount++;
 
