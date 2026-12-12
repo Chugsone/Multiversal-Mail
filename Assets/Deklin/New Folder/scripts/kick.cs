@@ -31,7 +31,7 @@ public class kick : MonoBehaviour
     }
     public void hit(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed)
+        if (ctx.performed && CanAttack)
         {
             if (GetComponent<movement>().clamping == true)
             {

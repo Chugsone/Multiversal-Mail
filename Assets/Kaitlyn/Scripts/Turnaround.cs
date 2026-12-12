@@ -59,11 +59,26 @@ public class Turnaround : MonoBehaviour
 
         if (angle >= -112.5 && angle < -67.7) // front
         {
-            spriteToSet = turnaroundSprites[0];
+            if (spriteRenderer.flipX)
+            {
+                spriteToSet = turnaroundSprites[4];
+            }
+            else
+            {
+                spriteToSet = turnaroundSprites[0];
+            }
+
         }
         else if (angle >= -67.7 && angle < -22.5) // up-right
         {
-            spriteToSet = turnaroundSprites[1];
+            if (spriteRenderer.flipX)
+            {
+                spriteToSet = turnaroundSprites[3];
+            }
+            else
+            {
+                spriteToSet = turnaroundSprites[1];
+            }           
         }
         else if (angle >= -22.5 && angle < 22.5) //right 
         {
@@ -71,19 +86,47 @@ public class Turnaround : MonoBehaviour
         }
         else if (angle >= 22.5 && angle < 67.7) // back-right
         {
-            spriteToSet = turnaroundSprites[3];
+            if (spriteRenderer.flipX)
+            {
+                spriteToSet = turnaroundSprites[1];
+            }
+            else
+            {
+                spriteToSet = turnaroundSprites[3];
+            }         
         }
         else if (angle >= 67.7 && angle < 112.5) // back
         {
-            spriteToSet = turnaroundSprites[4];
+            if (spriteRenderer.flipX)
+            {
+                spriteToSet = turnaroundSprites[0];
+            }
+            else
+            {
+                spriteToSet = turnaroundSprites[4];
+            }           
         }
         else if (angle >= 112.5 && angle < 157.5) // back-left
         {
-            spriteToSet = turnaroundSprites[5];
+            if (spriteRenderer.flipX)
+            {
+                spriteToSet = turnaroundSprites[6];
+            }
+            else
+            {
+                spriteToSet = turnaroundSprites[5];
+            }       
         }
         else if (angle >= -157.5 && angle < 157.5) // up-left 
         {
-            spriteToSet = turnaroundSprites[6];
+            if (spriteRenderer.flipX)
+            {
+                spriteToSet = turnaroundSprites[5];
+            }
+            else
+            {
+                spriteToSet = turnaroundSprites[6];
+            }
         }       
         else //left
         {
