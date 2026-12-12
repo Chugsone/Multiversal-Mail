@@ -33,6 +33,7 @@ public class movement : MonoBehaviour
     public GameObject camControl;
     public CinemachineCamera sideScrollerCam;
     public Animator animator;
+    public Turnaround turnaroundSprite;
     private Vector3 lastDirection;
     public AudioSource walkSound;
     public float timeTillSound =0.4f;
@@ -47,6 +48,7 @@ public class movement : MonoBehaviour
         canMove = true;
         camOn = true;
         camControl = FindAnyObjectByType<FirstPersonCam>().gameObject;
+        turnaroundSprite = GetComponentInChildren<Turnaround>();
     }
 
     // Update is called once per frame
@@ -69,10 +71,18 @@ public class movement : MonoBehaviour
         if (camControl.GetComponent<FirstPersonCam>().isFirstPerson)
         {
             canMove = false;
+            if(turnaroundSprite != null)
+            {
+                turnaroundSprite.turnaround = true;
+            }
         }
         else
         {
             canMove = true;
+            if (turnaroundSprite != null)
+            {
+                turnaroundSprite.turnaround = false;
+            }
         }
 
         if (camOn == false && camera != null)

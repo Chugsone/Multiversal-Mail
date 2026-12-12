@@ -5,22 +5,36 @@ public class Turnaround : MonoBehaviour
 {
     public Transform torso;
     public float angleTest;
-    [Tooltip("there should be 8 in order: front, front-right, right, back-right, back, back-left, left")]public List<Sprite> turnaroundSprites;
+
+    public bool turnaround;
+    public SpriteRenderer spriteRenderer;
+    [Tooltip("there should be 8 in order: front, front-right, right, back-right, back, back-left, front-left, left")] // 2,1,8,7,6,5,3,4 if you go off image names
+    public List<Sprite> turnaroundSprites;
     public Animator legAnims;
 
     void Start()
     {
-        
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
     
     void Update()
     {
+        if (turnaround)
+        {
+            legAnims.enabled = false;
+            ImCooked(angleTest);
+        }
+        else
+        {
+            legAnims.enabled = true;
+        }
+
         angleTest = FindAngle();
-        ImCooked(angleTest);
+
     }
 
-    float FindAngle() // didnt work typ- 
+    float FindAngle() 
     {
         if (torso == null) return 0;
 
@@ -41,37 +55,43 @@ public class Turnaround : MonoBehaviour
     //gonna have to do some gator shi bruh im so cooked i hate math
     void ImCooked(float angle)
     {
+        Sprite spriteToSet;
+
         if (angle >= -112.5 && angle < -67.7) // front
         {
-            Debug.Log("front");
+            spriteToSet = turnaroundSprites[0];
         }
         else if (angle >= -67.7 && angle < -22.5) // up-right
         {
-            Debug.Log("up-right");
+            spriteToSet = turnaroundSprites[1];
         }
         else if (angle >= -22.5 && angle < 22.5) //right 
         {
-            Debug.Log("right");
+            spriteToSet = turnaroundSprites[2];
         }
         else if (angle >= 22.5 && angle < 67.7) // back-right
         {
-            Debug.Log("back-right");
+            spriteToSet = turnaroundSprites[3];
         }
         else if (angle >= 67.7 && angle < 112.5) // back
         {
-            Debug.Log("back");
+            spriteToSet = turnaroundSprites[4];
         }
         else if (angle >= 112.5 && angle < 157.5) // back-left
         {
-            Debug.Log("back-left");
+            spriteToSet = turnaroundSprites[5];
         }
         else if (angle >= -157.5 && angle < 157.5) // up-left 
         {
-            Debug.Log("up-left");
+            spriteToSet = turnaroundSprites[6];
         }       
         else //left
         {
-            Debug.Log("left");
+            spriteToSet = turnaroundSprites[7];
         }
+
+        if (spriteToSet == spriteRenderer.sprite) return;
+
+        spriteRenderer.sprite = spriteToSet;
     }
 }
