@@ -2,17 +2,8 @@ using UnityEngine;
 
 public class PlatformTriggerZones : MonoBehaviour
 {
-    
-    void Start()
-    {
-        
-    }
+    public GameObject TorsoParent;
 
-    
-    void Update()
-    {
-        
-    }
 
     void OnTriggerEnter(Collider collider)
     {
@@ -26,7 +17,14 @@ public class PlatformTriggerZones : MonoBehaviour
     {
         if (collider.CompareTag("Torso") || collider.CompareTag("Legs"))
         {
-            collider.transform.SetParent(null);
+            if (TorsoParent != null && collider.CompareTag("Torso"))
+            {
+                collider.transform.SetParent(TorsoParent.transform);
+            }
+            else
+            {
+                collider.transform.SetParent(null);
+            }
         }
     }
 }

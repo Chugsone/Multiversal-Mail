@@ -1,4 +1,6 @@
+using System.Collections;
 using Unity.Cinemachine;
+using Unity.Hierarchy.Editor;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -190,22 +192,37 @@ public class FirstPersonCam : MonoBehaviour
 
         }
 
+        StartCoroutine(SwitchCam());        
+    }
+
+    public IEnumerator SwitchCam()
+    {
         if (firstPerson != null && sideScroller != null)
         {
-            if(CinemachineCore.IsLive(firstPerson))
+            if (CinemachineCore.IsLive(firstPerson))
             {
                 firstPerson.Priority = 0;
                 sideScroller.Priority = 10;
+
+                torso.canMove = false;
 
                 #region Legs
                 legs.canMove = true;
                 dash.enabled = true;
                 kick.enabled = true;
+
+                if (legs.turnaroundSprite != null)
+                {
+                    legs.turnaroundSprite.turnaround = false;
+                }
                 #endregion
 
                 #region Torso
-                torso.canMove = false;
-                if(crosshair != null)
+
+                if (torso.nonactiveTorsoSprite != null)
+                    torso.nonactiveTorsoSprite.SetActive(true);
+
+                if (crosshair != null)
                 {
                     crosshair.enabled = false;
                 }
@@ -222,14 +239,27 @@ public class FirstPersonCam : MonoBehaviour
                 firstPerson.Priority = 10;
                 sideScroller.Priority = 0;
 
-                #region Legs
                 legs.canMove = false;
+
+                yield return new WaitForEndOfFrame();
+                yield return new WaitUntil(() => !brain.IsBlending);
+
+                #region Legs               
                 dash.enabled = false;
                 kick.enabled = false;
+
+                if (legs.turnaroundSprite != null)
+                {
+                    legs.turnaroundSprite.turnaround = false;
+                }
                 #endregion
 
                 #region Torso
                 torso.canMove = true;
+
+                if (torso.nonactiveTorsoSprite != null)
+                    torso.nonactiveTorsoSprite.SetActive(false);
+
                 if (crosshair != null)
                 {
                     crosshair.enabled = true;
