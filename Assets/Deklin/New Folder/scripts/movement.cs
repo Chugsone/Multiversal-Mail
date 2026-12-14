@@ -49,6 +49,23 @@ public class movement : MonoBehaviour
         camOn = true;
         camControl = FindAnyObjectByType<FirstPersonCam>().gameObject;
         turnaroundSprite = GetComponentInChildren<Turnaround>();
+
+        if (camControl.GetComponent<FirstPersonCam>().isFirstPerson)
+        {
+            canMove = false;
+            if (turnaroundSprite != null)
+            {
+                turnaroundSprite.turnaround = true;
+            }
+        }
+        else
+        {
+            canMove = true;
+            if (turnaroundSprite != null)
+            {
+                turnaroundSprite.turnaround = false;
+            }
+        }
     }
 
     // Update is called once per frame
@@ -68,22 +85,7 @@ public class movement : MonoBehaviour
         
 
         
-        if (camControl.GetComponent<FirstPersonCam>().isFirstPerson)
-        {
-            canMove = false;
-            if(turnaroundSprite != null)
-            {
-                turnaroundSprite.turnaround = true;
-            }
-        }
-        else
-        {
-            canMove = true;
-            if (turnaroundSprite != null)
-            {
-                turnaroundSprite.turnaround = false;
-            }
-        }
+       
 
         if (camOn == false && camera != null)
         {

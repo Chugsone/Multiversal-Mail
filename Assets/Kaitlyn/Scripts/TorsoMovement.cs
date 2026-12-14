@@ -164,23 +164,19 @@ public class TorsoMovement : MonoBehaviour
     {
         if (nonactiveTorsoSprite != null)
             nonactiveTorsoSprite.SetActive(false);
-    }
-    
-    void Update()
-    {       
+
         if (_camController.isFirstPerson)
         {
             canMove = true;
-            if (nonactiveTorsoSprite != null)
-                nonactiveTorsoSprite.SetActive(false);
         }
         else
         {
             canMove = false;
-            if (nonactiveTorsoSprite != null)
-                nonactiveTorsoSprite.SetActive(true);
-        }      
-
+        }
+    }
+    
+    void Update()
+    {             
         if (isClimbing)
         {
             _camController.horizontalDeadzoneAngle = 45f;
