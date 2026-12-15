@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -11,13 +12,18 @@ public class combine : MonoBehaviour
     public bool areLegs;
     public bool areTorso;
 
+    public Transform combineBoxSpawnPos;
+    private HashSet<Collider> collidersInTrigger = new HashSet<Collider>();
+    private bool hasLegs;
+    private bool hasTorso;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
-   
+
     // Update is called once per frame
     void Update()
     {
@@ -30,6 +36,36 @@ public class combine : MonoBehaviour
             areLegs = true;
         }
     }
+
+    void OnTriggerEnter(Collider collider)
+    {
+        if (collidersInTrigger.Add(collider)) // returns true if the collider was not already in the set
+        {
+            CheckList();
+        }
+
+        //if (collider.CompareTag("Combine Sensor"))
+        //{
+        //    if (CompareTag("Torso") || CompareTag("Legs"))
+        //    {
+        //        torso.SetActive(false);
+        //        legs.SetActive(false);
+        //        combined.SetActive(true);
+
+        //        Debug.Log(collider.name + " collided with " + name);
+        //    }
+        //}
+    }
+
+    private void OnTriggerExit(Collider collider)
+    {
+        if (collidersInTrigger.Remove(collider))
+        {
+            CheckList();
+        }
+    }
+
+
     public void fullbody(InputAction.CallbackContext ctx)
     {
         if (ctx.performed)
@@ -58,18 +94,61 @@ public class combine : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter(Collider collider)
+    void CheckList()
     {
-        if (collider.CompareTag("Combine Sensor"))
+        if (collidersInTrigger.Count == 0)
         {
-            if (CompareTag("Torso") || CompareTag("Legs"))
-            {
-                torso.SetActive(false);
-                legs.SetActive(false);
-                combined.SetActive(true);
+            hasTorso = false;
+            hasLegs = false;
+            return;
+        }
 
-                Debug.Log(collider.name + " collided with " + name);
+        foreach (Collider collider in collidersInTrigger)
+        {
+            if (collider.CompareTag("Torso"))
+            {
+                hasTorso = true;
             }
+            else if (collider.CompareTag("Legs"))
+            {
+                hasLegs = true;
+            }
+            else
+            {
+                return;
+            }
+        }
+
+        if (hasTorso && hasLegs)
+        {
+            AutoCombine();
+        }
+    }
+
+    public void AutoCombine()
+    {
+        Vector3 position = transform.position;
+        position.y = transform.position.y;
+
+        Vector3 rotation = Vector3.zero;
+
+
+        GameObject hit = Instantiate(hitbox, combineBoxSpawnPos.position, Quaternion.Euler(rotation));
+        Debug.Log("combine");
+
+        if (torso && legs)
+        {
+            Debug.Log("gurt");
+            Vector3 positionCombine = transform.position;
+            positionCombine.y = transform.position.y + .4f;
+
+            Vector3 rotationCombine = Vector3.zero;
+
+            combined.transform.SetPositionAndRotation(positionCombine, Quaternion.Euler(rotationCombine));
+
+            torso.SetActive(false);
+            legs.SetActive(false);
+            combined.SetActive(true);
         }
     }
 }

@@ -1701,6 +1701,79 @@ Transform:
   - {fileID: 2093267869}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1109478048
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1109478050}
+  - component: {fileID: 1109478049}
+  - component: {fileID: 1109478051}
+  m_Layer: 0
+  m_Name: combine box test
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &1109478049
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109478048}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6.6342964, y: 3.3569455, z: 8.215089}
+  m_Center: {x: 4.2610826, y: -0.6974833, z: -0.52901506}
+--- !u!4 &1109478050
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109478048}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.94141, y: 2.93, z: 11.37}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1109478051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109478048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f45edff432b7604ea069735b2a56f08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::combine
+  hitbox: {fileID: 1758436661321671206, guid: 25b99770e0320454bb15a31536d8be4e, type: 3}
+  combined: {fileID: 171296285}
+  torso: {fileID: 167830788}
+  legs: {fileID: 1479001326}
+  areLegs: 0
+  areTorso: 0
+  combineBoxSpawnPos: {fileID: 1109478050}
 --- !u!95 &1119059851 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5321401989156579922, guid: fab046776a8fed14194f3d774e756241, type: 3}
@@ -1952,6 +2025,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1479001326 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3553184862245504395, guid: 791094d3733343548b139152004b8ee7, type: 3}
+  m_PrefabInstance: {fileID: 1012301095091095689}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1537615234
 GameObject:
   m_ObjectHideFlags: 0
@@ -2544,7 +2622,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2462247924300524311, guid: 791094d3733343548b139152004b8ee7, type: 3}
   m_PrefabInstance: {fileID: 1012301095091095689}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1479001326}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 61c7c035245ba7f49b404d4e6628437e, type: 3}
@@ -3152,6 +3230,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Legs
       objectReference: {fileID: 0}
+    - target: {fileID: 4189813291482052136, guid: 791094d3733343548b139152004b8ee7, type: 3}
+      propertyPath: m_ActionEvents.Array.data[22].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 5495563466747133369, guid: 791094d3733343548b139152004b8ee7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6
@@ -3200,7 +3282,12 @@ PrefabInstance:
       propertyPath: combined
       value: 
       objectReference: {fileID: 171296285}
-    m_RemovedComponents: []
+    - target: {fileID: 6949945603742311447, guid: 791094d3733343548b139152004b8ee7, type: 3}
+      propertyPath: combineBoxSpawnPos
+      value: 
+      objectReference: {fileID: 1109478050}
+    m_RemovedComponents:
+    - {fileID: 6949945603742311447, guid: 791094d3733343548b139152004b8ee7, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -3782,3 +3869,4 @@ SceneRoots:
   - {fileID: 1563721805}
   - {fileID: 467695317}
   - {fileID: 1483933628816079601}
+  - {fileID: 1109478050}
