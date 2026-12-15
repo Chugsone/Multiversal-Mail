@@ -1169,13 +1169,17 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6020084366048164889, guid: 89184127fe346974cae86eae5e2867a8, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 6404651824856551354, guid: 89184127fe346974cae86eae5e2867a8, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6404651824856551354, guid: 89184127fe346974cae86eae5e2867a8, type: 3}
       propertyPath: m_ActionEvents.Array.size
-      value: 25
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 6404651824856551354, guid: 89184127fe346974cae86eae5e2867a8, type: 3}
       propertyPath: m_ActionEvents.Array.data[24].m_ActionId
@@ -1184,6 +1188,34 @@ PrefabInstance:
     - target: {fileID: 6404651824856551354, guid: 89184127fe346974cae86eae5e2867a8, type: 3}
       propertyPath: m_ActionEvents.Array.data[24].m_ActionName
       value: 'Player/Grab[/Keyboard/g]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 6404651824856551354, guid: 89184127fe346974cae86eae5e2867a8, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6404651824856551354, guid: 89184127fe346974cae86eae5e2867a8, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6404651824856551354, guid: 89184127fe346974cae86eae5e2867a8, type: 3}
+      propertyPath: m_ActionEvents.Array.data[8].m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6404651824856551354, guid: 89184127fe346974cae86eae5e2867a8, type: 3}
+      propertyPath: m_ActionEvents.Array.data[19].m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6404651824856551354, guid: 89184127fe346974cae86eae5e2867a8, type: 3}
+      propertyPath: m_ActionEvents.Array.data[20].m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6404651824856551354, guid: 89184127fe346974cae86eae5e2867a8, type: 3}
+      propertyPath: m_ActionEvents.Array.data[21].m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6404651824856551354, guid: 89184127fe346974cae86eae5e2867a8, type: 3}
+      propertyPath: m_ActionEvents.Array.data[22].m_PersistentCalls.m_Calls.Array.size
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6404651824856551354, guid: 89184127fe346974cae86eae5e2867a8, type: 3}
       propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Target

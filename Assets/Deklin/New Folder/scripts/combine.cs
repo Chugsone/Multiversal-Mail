@@ -149,6 +149,22 @@ public class combine : MonoBehaviour
             torso.SetActive(false);
             legs.SetActive(false);
             combined.SetActive(true);
+
+            FirstPersonCam camController = GameObject.FindAnyObjectByType<FirstPersonCam>();
+
+            movement combineMove = combined.GetComponent<movement>();
+
+            movement legsMove = legs.GetComponent<movement>();
+            kick kick = legs.GetComponent<kick>();
+            dash dash = legs.GetComponent<dash>();
+
+            TorsoMovement torsoMove = torso.GetComponent<TorsoMovement>();
+            Grab grab = torso.GetComponent<Grab>();
+            Grapple grapple = torso.GetComponent<Grapple>();
+
+            camController.crosshair.enabled = false;
+            camController.torsoAnims.SetActive(false);
+            combineMove.canMove = true;
         }
     }
 }
