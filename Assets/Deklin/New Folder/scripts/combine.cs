@@ -16,6 +16,7 @@ public class combine : MonoBehaviour
     private HashSet<Collider> collidersInTrigger = new HashSet<Collider>();
     private bool hasLegs;
     private bool hasTorso;
+    private bool hascombined;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -119,7 +120,7 @@ public class combine : MonoBehaviour
             }
         }
 
-        if (hasTorso && hasLegs)
+        if (hasTorso && hasLegs && !hascombined)
         {
             AutoCombine();
         }
@@ -165,6 +166,8 @@ public class combine : MonoBehaviour
             camController.crosshair.enabled = false;
             camController.torsoAnims.SetActive(false);
             combineMove.canMove = true;
+
+            hascombined = true;
         }
     }
 }

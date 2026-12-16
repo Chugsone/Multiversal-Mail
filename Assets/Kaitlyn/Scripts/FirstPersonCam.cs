@@ -1,7 +1,5 @@
 using System.Collections;
 using Unity.Cinemachine;
-using Unity.Hierarchy.Editor;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -59,16 +57,22 @@ public class FirstPersonCam : MonoBehaviour
         brain = Camera.main.gameObject.GetComponent<CinemachineBrain>();
 
         torso = GameObject.FindGameObjectWithTag("Torso").GetComponent<TorsoMovement>();
-        grapple = torso.GetComponent<Grapple>();
-        grab = torso.GetComponent<Grab>();
-
+        
         legs = GameObject.FindGameObjectWithTag("Legs").GetComponent<movement>();
-        dash = legs.GetComponent<dash>();
-        kick = legs.GetComponent<kick>();
+        
     }
 
     void Start()
     {
+        this.enabled = true;
+
+        grapple = torso.GetComponent<Grapple>();
+        grab = torso.GetComponent<Grab>();
+
+
+        dash = legs.GetComponent<dash>();
+        kick = legs.GetComponent<kick>();
+
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = 60;
 

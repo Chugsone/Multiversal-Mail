@@ -114,10 +114,11 @@ public class dash : MonoBehaviour
         dashing = false;
         candash = false;
 
-        yield return new WaitForSeconds(dashcooldowntime/2);
-        animator.SetBool("Dashing", false);
+        yield return new WaitForSeconds(.5f);
         thruster.gameObject.SetActive(false);
-        yield return new WaitForSeconds(dashcooldowntime/2);
+        yield return new WaitForSeconds((dashcooldowntime - .5f) /2);
+        animator.SetBool("Dashing", false);
+        yield return new WaitForSeconds((dashcooldowntime - .5f) / 2);
 
         candash = true;
     }

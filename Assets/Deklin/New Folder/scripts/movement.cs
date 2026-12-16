@@ -87,14 +87,14 @@ public class movement : MonoBehaviour
         
        
 
-        if (camOn == false && camera != null)
-        {
-            camera.SetActive(false);
-        }
-        else 
-        {
-            camera.SetActive(true);
-        }
+        //if (camOn == false && camera != null)
+        //{
+        //    camera.SetActive(false);
+        //}
+        //else 
+        //{
+        //    camera.SetActive(true);
+        //}
 
         if(canMove == true)
         {
