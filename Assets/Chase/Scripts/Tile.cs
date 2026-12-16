@@ -5,6 +5,7 @@ public class Tile : MonoBehaviour
 {
     private GameManager gameManager;
     private SpriteRenderer spriteRenderer;
+    private Animator animator;
     private int tileId;
     private Color colour;
 
@@ -14,6 +15,7 @@ public class Tile : MonoBehaviour
         this.tileId = tileId;
         this.colour = colour;
         spriteRenderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
 
         TurnOff();
     }
@@ -26,6 +28,11 @@ public class Tile : MonoBehaviour
     public void TurnOn()
     {
         spriteRenderer.color = colour;
+    }
+
+    public void PlayAnimation()
+    {
+        animator.SetTrigger("jump");
     }
 
     private void OnMouseDown()
