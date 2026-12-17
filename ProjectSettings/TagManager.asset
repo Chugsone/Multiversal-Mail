@@ -12,6 +12,7 @@ TagManager:
   - Combine Sensor
   - Object
   - DropPos
+  - Combined
   layers:
   - Default
   - TransparentFX
