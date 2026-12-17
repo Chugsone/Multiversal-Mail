@@ -6,13 +6,13 @@ using UnityEngine.UIElements;
 public class kick : MonoBehaviour
 {
     public GameObject kickhit;
-    public float kickdamg = 5;
+    public float kickforce = 5;
     public Rigidbody rb;
     public float scale = 1;
     public bool CanAttack;
     public bool attacking;
     public Animator animator;
-    private Vector3 lastDirection;
+    [HideInInspector]public Vector3 lastDirection;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -36,7 +36,7 @@ public class kick : MonoBehaviour
             if (GetComponent<movement>().clamping == true)
             {
                 animator.SetTrigger("Kick");
-                Vector3 position = transform.position + lastDirection * 2;
+                Vector3 position = transform.position + lastDirection * 1.3f;
                 position.y = transform.position.y;
 
                 Vector3 rotation = Camera.main.transform.rotation.eulerAngles;
@@ -45,6 +45,7 @@ public class kick : MonoBehaviour
 
 
                 GameObject hit = Instantiate(kickhit, position, Quaternion.Euler(rotation));
+                hit.GetComponent<Hitbox>().isKickHitbox = true;
                 hit.transform.SetParent(transform);
                 hit.transform.localScale = new Vector3(scale, scale, scale);
                 attacking = true;
