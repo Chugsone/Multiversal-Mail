@@ -145,17 +145,24 @@ public class combine : MonoBehaviour
 
             Vector3 rotationCombine = Vector3.zero;
 
+            //GameObject newConk = Instantiate(combined, positionCombine, Quaternion.Euler(rotationCombine));
+            //newConk.transform.SetPositionAndRotation(positionCombine, Quaternion.Euler(rotationCombine));
             combined.transform.SetPositionAndRotation(positionCombine, Quaternion.Euler(rotationCombine));
 
             torso.SetActive(false);
             legs.SetActive(false);
             combined.SetActive(true);
+            //newConk.SetActive(true);
 
             FirstPersonCam camController = GameObject.FindAnyObjectByType<FirstPersonCam>();
 
+            //movement combineMove = newConk.GetComponent<movement>();
             movement combineMove = combined.GetComponent<movement>();
+            //PlayerInput combineInput = newConk.GetComponent<PlayerInput>();
+            PlayerInput combineInput = combined.GetComponent<PlayerInput>();
 
             movement legsMove = legs.GetComponent<movement>();
+            PlayerInput legInput = legs.GetComponent<PlayerInput>();
             kick kick = legs.GetComponent<kick>();
             dash dash = legs.GetComponent<dash>();
 
@@ -165,6 +172,8 @@ public class combine : MonoBehaviour
 
             camController.crosshair.enabled = false;
             camController.torsoAnims.SetActive(false);
+            legInput.DeactivateInput();
+            combineInput.ActivateInput();
             combineMove.canMove = true;
 
             hascombined = true;
