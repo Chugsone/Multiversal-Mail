@@ -9,6 +9,7 @@ using UnityEngine.Rendering;
 public class GameManager : MonoBehaviour
 {
     [Header("Game Setup")]
+    public bool tileFlash = true;
     [SerializeField] private int numRows = 4;
     [SerializeField] private int numCols = 4;
     private int numTiles;
@@ -88,8 +89,15 @@ public class GameManager : MonoBehaviour
     {
         if (gameMode == GameMode.Playing)
         {
-            //StartCoroutine(FlashTile(index));
-            StartCoroutine(PlayTileAnimation(index));
+            if (tileFlash)
+            {
+                StartCoroutine(FlashTile(index));
+            }
+            else
+            {
+                StartCoroutine(PlayTileAnimation(index));
+            }
+
             if (index == levelTiles[curentIndex])
             {
                 PlayTone(index);
@@ -175,8 +183,14 @@ private void PlayErrorTone()
         foreach (int index in levelTiles)
         {
             PlayTone(index);
-            yield return FlashTile(index);
-            yield return PlayTileAnimation(index);
+            if (tileFlash)
+            {
+                yield return FlashTile(index);
+            }
+            else
+            {
+                yield return PlayTileAnimation(index);
+            }
             yield return new WaitForSeconds(duration);
         }
         curentIndex = 0;
