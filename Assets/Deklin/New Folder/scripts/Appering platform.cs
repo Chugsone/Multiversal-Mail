@@ -4,7 +4,8 @@ using UnityEngine;
 public class Apperingplatform : MonoBehaviour
 {
     [field: SerializeField] public bool platformOn { get; set; }
-    
+    [field: SerializeField] public bool invers { get; set; }
+
     public GameObject ThingThatWillBeGone;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,6 +23,15 @@ public class Apperingplatform : MonoBehaviour
         else
         {
             ThingThatWillBeGone.SetActive(false);
+        }
+
+        if (platformOn == true && invers == true)
+        {
+            ThingThatWillBeGone.SetActive(false);
+        }
+        else
+        {
+            ThingThatWillBeGone.SetActive(true);
         }
     }
 }
