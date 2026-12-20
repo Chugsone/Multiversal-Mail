@@ -103,6 +103,10 @@ public class FirstPersonCam : MonoBehaviour
                 legs.canMove = false;
                 dash.enabled = false;
                 kick.enabled = false;
+                if (legs.turnaroundSprite != null)
+                {
+                    legs.turnaroundSprite.turnaround = true;
+                }
 
             }
             else if (CinemachineCore.IsLive(sideScroller))
@@ -117,6 +121,10 @@ public class FirstPersonCam : MonoBehaviour
                 legs.canMove = true;
                 dash.enabled = true;
                 kick.enabled = true;
+                if (legs.turnaroundSprite != null)
+                {
+                    legs.turnaroundSprite.turnaround = false;
+                }
             }
         }
 
@@ -254,7 +262,7 @@ public class FirstPersonCam : MonoBehaviour
 
                 if (legs.turnaroundSprite != null)
                 {
-                    legs.turnaroundSprite.turnaround = false;
+                    legs.turnaroundSprite.turnaround = true;
                 }
                 #endregion
 

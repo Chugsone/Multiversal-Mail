@@ -136,6 +136,7 @@ public class TorsoMovement : MonoBehaviour
             }       
         };
         #endregion       
+
     }
 
     void OnEnable()
