@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
 {
     [Header("Game Setup")]
     public bool tileFlash = true;
+    public bool clamShellMode;
     [SerializeField] private int numRows = 4;
     [SerializeField] private int numCols = 4;
     private int numTiles;
@@ -18,6 +19,7 @@ public class GameManager : MonoBehaviour
     [Header("Game Objects")]
     [SerializeField] private Tile tilePrefab;
     [SerializeField] private Transform gameArea;
+    [SerializeField] private GameObject clamShellImage;
     [SerializeField] private GameObject playButton;
     [Header("Audio & Timing Setup")]
     [SerializeField] private float duration = 0.3f; 
@@ -41,22 +43,90 @@ public class GameManager : MonoBehaviour
         numTiles = numRows * numCols;
         tile = new Tile[numTiles];
 
-        for (int row = 0; row < numRows; row++)
+        if (!clamShellMode)
         {
-            for (int col = 0; col < numCols; col++)
+            for (int row = 0; row < numRows; row++)
             {
-                int index = (row * numCols) + col;
+                for (int col = 0; col < numCols; col++)
+                {
+                    int index = (row * numCols) + col;
 
-                tile[index] = Instantiate(tilePrefab, gameArea);
+                    tile[index] = Instantiate(tilePrefab, gameArea);
 
-                Color tileColor = Color.HSVToRGB((float)index / numTiles, 0.8f, 0.9f);
-                tile[index].Init(this, index, tileColor);
+                    Color tileColor = Color.HSVToRGB((float)index / numTiles, 0.3f, 1f);
+                    tile[index].Init(this, index, tileColor);
 
-                float rowStart = (numRows / 2f) - 0.5f;
-                float colStart = (-numCols / 2f) + 0.5f;
-                tile[index].transform.localPosition = new Vector3(colStart + col, rowStart - row, 0f);
+                    float rowStart = (numRows / 2f) - 0.5f;
+                    float colStart = (-numCols / 2f) + 0.5f;
+                    tile[index].transform.localPosition = new Vector3(colStart + col, rowStart - row, 0f);
+                }
             }
         }
+        else
+        {
+            for (int row = 0; row < numRows; row++)
+            {
+                for (int col = 0; col < numCols; col++)
+                {
+                    int index = (row * numCols) + col;
+
+                    tile[index] = Instantiate(tilePrefab, gameArea);
+
+                    Color tileColor;
+                    if (index == 8)
+                    {
+                        tileColor = Color.HSVToRGB((float)index / numTiles, 0.17f, 1f);
+                    }
+                    else
+                    {
+                        tileColor = Color.HSVToRGB((float)index / numTiles, 0.3f, 1f);
+                    }
+
+                    tile[index].Init(this, index, tileColor);
+
+                    #region hell. 
+                    if (index == 0)
+                    {
+                        tile[index].transform.localPosition = new Vector3(20.75f, -2.85f, 0f);
+                    }
+                    else if (index == 1)
+                    {
+                        tile[index].transform.localPosition = new Vector3(36.47f, -4.1f, 0f);
+                    }
+                    else if (index == 2)
+                    {
+                        tile[index].transform.localPosition = new Vector3(51.04f, -4.3f, 0f);
+                    }
+                    else if (index == 3)
+                    {
+                        tile[index].transform.localPosition = new Vector3(13.87f, -20.14f, 0f);
+                    }
+                    else if (index == 4)
+                    {
+                        tile[index].transform.localPosition = new Vector3(36.5f, -21.6f, 0f);
+                    }
+                    else if (index == 5)
+                    {
+                        tile[index].transform.localPosition = new Vector3(57.46f, -21.3f, 0f);
+                    }
+                    else if (index == 6)
+                    {
+                        tile[index].transform.localPosition = new Vector3(7f, -39f, 0f);
+                    }
+                    else if (index == 7)
+                    {
+                        tile[index].transform.localPosition = new Vector3(36.81f, -41.1f, 0f);
+                    }
+                    else if (index == 8)
+                    {
+                        tile[index].transform.localPosition = new Vector3(64.12f, -40.5f, 0f);
+                    }
+                    #endregion 
+                    // why do i always do this to myself
+                }
+            }
+        }
+        
 
         gameMode = GameMode.Menu;
         StartCoroutine(MenuTileAnimation());
@@ -66,7 +136,14 @@ public class GameManager : MonoBehaviour
     {
         while (gameMode == GameMode.Menu)
         {
-            StartCoroutine(FlashTile(UnityEngine.Random.Range(0, numTiles)));
+            if (tileFlash)
+            {
+                StartCoroutine(FlashTile(UnityEngine.Random.Range(0, numTiles)));
+            }
+            else
+            {
+                StartCoroutine(PlayTileAnimation(UnityEngine.Random.Range(0, numTiles)));
+            }
 
             yield return new WaitForSeconds(duration);
         }
@@ -82,7 +159,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator PlayTileAnimation(int index)
     {
         tile[index].PlayAnimation();
-        yield return null;
+        yield return new WaitForSeconds(duration *1.2f);
     }
 
     public void PlayLightAndTone(int index)
@@ -114,6 +191,12 @@ public class GameManager : MonoBehaviour
                             gameArea.gameObject.SetActive(false); 
                         }
 
+
+                        if (clamShellImage != null)
+                        {
+                            clamShellImage.SetActive(false);
+                        }
+
                         if (playButton != null)
                         {
                             playButton.SetActive(true); 
@@ -128,7 +211,8 @@ public class GameManager : MonoBehaviour
             }
             else
             {
-                Debug.Log($"you got to level {levelTiles.Count - 2}");
+                Debug.Log("you failed");
+                //Debug.Log($"you got to level {levelTiles.Count - 2}");
                 gameMode = GameMode.Menu;
                 playButton.SetActive(true);
                 PlayErrorTone();

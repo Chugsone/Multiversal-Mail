@@ -17,12 +17,19 @@ public class Tile : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
 
-        TurnOff();
+        if (gameManager.tileFlash)
+        {
+            TurnOff();
+        }
+        else
+        {
+            TurnOn();
+        }
     }
 
     public void TurnOff()
     {
-        spriteRenderer.color = colour * 0.3f;
+        spriteRenderer.color = colour * 0.4f;
     }
 
     public void TurnOn()
@@ -37,7 +44,7 @@ public class Tile : MonoBehaviour
 
     private void OnMouseDown()
     {
-        Debug.Log("clicking bruh");
+        //Debug.Log("clicking bruh");
        gameManager.PlayLightAndTone(tileId);
     }
 }
