@@ -156,24 +156,22 @@ public class combine : MonoBehaviour
 
             FirstPersonCam camController = GameObject.FindAnyObjectByType<FirstPersonCam>();
 
-            //movement combineMove = newConk.GetComponent<movement>();
-            movement combineMove = combined.GetComponent<movement>();
-            //PlayerInput combineInput = newConk.GetComponent<PlayerInput>();
-            PlayerInput combineInput = combined.GetComponent<PlayerInput>();
+            //CombinedMove combineMove = newConk.GetComponent<CombinedMove>();
+            CombinedMove combineMove = combined.GetComponent<CombinedMove>();
 
             movement legsMove = legs.GetComponent<movement>();
             PlayerInput legInput = legs.GetComponent<PlayerInput>();
             kick kick = legs.GetComponent<kick>();
             dash dash = legs.GetComponent<dash>();
 
-            TorsoMovement torsoMove = torso.GetComponent<TorsoMovement>();
-            Grab grab = torso.GetComponent<Grab>();
-            Grapple grapple = torso.GetComponent<Grapple>();
+            TorsoMovement torsoMove = torso.GetComponentInChildren<TorsoMovement>();
+            Grab grab = torso.GetComponentInChildren<Grab>();
+            Grapple grapple = torso.GetComponentInChildren<Grapple>();
 
             camController.crosshair.enabled = false;
             camController.torsoAnims.SetActive(false);
-            legInput.DeactivateInput();
-            combineInput.ActivateInput();
+            legsMove.canMove = false;
+            torsoMove.canMove = false;
             combineMove.canMove = true;
 
             hascombined = true;
