@@ -9,7 +9,7 @@ public class MainMenu : MonoBehaviour
 {
     public void StartButton()
     {
-        SceneManager.LoadScene("Start");
+        SceneManager.LoadScene("Level 1");
     }
 
     public void ExitButton()
