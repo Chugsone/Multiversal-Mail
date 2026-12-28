@@ -14,10 +14,12 @@ public class GameManager : MonoBehaviour
     private bool isAlreadOn = false;
     public bool tileFlash = true;
     public bool clamShellMode;
+    [SerializeField] private int numRounds = 5;
     [SerializeField] private int numRows = 4;
     [SerializeField] private int numCols = 4;
     private int numTiles;
     private Tile[] tile;
+    public bool gameCompleted {  get; private set; }
 
     [Header("Game Objects")]
     [SerializeField] private Tile tilePrefab;
@@ -278,7 +280,7 @@ public class GameManager : MonoBehaviour
                 curentIndex++;
                 if (curentIndex == levelTiles.Count)
                 {
-                    if (levelTiles.Count - 2 >= 5) // so you play through 5 rounds including the first
+                    if (levelTiles.Count - 2 >= numRounds) 
                     {
                         Debug.Log("Sequence Completed! Hiding game board.");
 
@@ -301,6 +303,17 @@ public class GameManager : MonoBehaviour
                         {
                             playButton.SetActive(true); 
                         }
+
+                        Grab grab = FindAnyObjectByType<Grab>();
+
+                        if (grab != null)
+                        {
+                            grab.EnterExitGame();
+
+                            grab.inGame = false;
+                        }
+
+                        gameCompleted = true;
                     }
                     else
                     {

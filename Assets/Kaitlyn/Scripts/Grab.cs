@@ -43,7 +43,7 @@ public class Grab : MonoBehaviour
         origGrappleCD = _grapple.grappleCooldown;
         grappleCD = _grapple.grappleCooldown * .17f;
 
-        _controls.Player.Grab.performed += ctx =>
+        _controls.Player.Grab.performed += async ctx =>
         {
             if (!_torso.isClimbing)
             {
@@ -51,19 +51,17 @@ public class Grab : MonoBehaviour
                 {
                     currentGame.on = false;
 
+                    await Awaitable.WaitForSecondsAsync(.1f);
+
                     if (currentGame.on)
                     {
                         return;
                     }
                     else
                     {
+                        EnterExitGame();
+                        
                         inGame = false;
-
-                        _torso.canMove = true;
-
-                        _camController.isLocked = true;
-                        _camController.torsoAnims.SetActive(true);
-                        _camController.crosshair.enabled = true;
                     }
                 }
                 else
@@ -143,10 +141,10 @@ public class Grab : MonoBehaviour
 
 
         }
-        else //grabbing
+        else 
         {
             RaycastHit hit;
-            if (Physics.Raycast(_camController.transform.position, _torso.LookingDirection, out hit, grabRange))
+            if (Physics.Raycast(_camController.transform.position, _torso.LookingDirection, out hit, grabRange)) // grabbing
             {
                 if (hit.collider.CompareTag("Object"))
                 {
@@ -162,23 +160,19 @@ public class Grab : MonoBehaviour
                     }
 
                 }
-                else if (hit.collider.CompareTag("Simon Says"))
+                else if (hit.collider.CompareTag("Simon Says")) // starting simon says
                 {
                     GameManager gameManager = hit.collider.GetComponent<GameManager>();
 
                     if (gameManager != null)
                     {
+                        if(gameManager.gameCompleted) return;
+
                         currentGame = gameManager;
 
+                        EnterExitGame();
+
                         inGame = true;
-
-                        _torso.canMove = false;
-
-                        _camController.isLocked = false;
-                        _camController.torsoAnims.SetActive(false);
-                        _camController.crosshair.enabled = false;
-
-                        currentGame.on = true;
                     }
                 }
             }
@@ -188,6 +182,28 @@ public class Grab : MonoBehaviour
             }
         }
 
+    }
+
+    public void EnterExitGame()
+    {
+        if (inGame)
+        {
+            _torso.canMove = true;
+
+            _camController.isLocked = true;
+            _camController.torsoAnims.SetActive(true);
+            _camController.crosshair.enabled = true;
+        }
+        else
+        {
+            _torso.canMove = false;
+
+            _camController.isLocked = false;
+            _camController.torsoAnims.SetActive(false);
+            _camController.crosshair.enabled = false;
+
+            currentGame.on = true;
+        }
     }
 
     private void OnDrawGizmos()

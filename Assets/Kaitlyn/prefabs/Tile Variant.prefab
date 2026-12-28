@@ -108,13 +108,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tile Variant
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1585622952758756742, guid: 63cf551ecaddd07438223b4bc57c5e83, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6629654739767822689, guid: 63cf551ecaddd07438223b4bc57c5e83, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2439321766774677456}
+    - targetCorrespondingSourceObject: {fileID: 6629654739767822689, guid: 63cf551ecaddd07438223b4bc57c5e83, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 603875583464276628}
   m_SourcePrefab: {fileID: 100100000, guid: 63cf551ecaddd07438223b4bc57c5e83, type: 3}
 --- !u!1 &3411113476494541338 stripped
 GameObject:
@@ -135,3 +139,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpriteBillboard
   freezeXZAxis: 0
   isUI: 0
+--- !u!65 &603875583464276628
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3411113476494541338}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.9557619, y: 0.92003983, z: 0.39625677}
+  m_Center: {x: -0.016877856, y: 0.043708015, z: 0.023324782}
