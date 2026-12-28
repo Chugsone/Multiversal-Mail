@@ -158,6 +158,8 @@ public class FirstPersonCam : MonoBehaviour
 
         if (playerBody == null || firstPersonCam == null) return;
 
+        if (grab != null && grab.inGame) return;
+
         float mouseX = _MouseInput.x * horizontalMouseSensitivity * Time.deltaTime;
         float mouseY = _MouseInput.y * verticalMouseSensitivity * Time.deltaTime;
 
@@ -204,6 +206,7 @@ public class FirstPersonCam : MonoBehaviour
 
         }
 
+        if(grab != null && !grab.inGame) return;
         StartCoroutine(SwitchCam());        
     }
 

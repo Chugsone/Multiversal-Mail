@@ -1810,6 +1810,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 288cb79fff4832f46a3fdc407ef300fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  on: 1
   tileFlash: 0
   clamShellMode: 1
   numRows: 3
@@ -4533,6 +4534,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 288cb79fff4832f46a3fdc407ef300fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  on: 1
   tileFlash: 0
   clamShellMode: 0
   numRows: 3

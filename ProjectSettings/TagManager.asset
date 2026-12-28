@@ -13,6 +13,7 @@ TagManager:
   - Object
   - DropPos
   - Combined
+  - Simon Says
   layers:
   - Default
   - TransparentFX

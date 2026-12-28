@@ -16,6 +16,8 @@ public class Grab : MonoBehaviour
     [Tooltip("The center of the dropped object. SHOULD BE CHILDED TO THE CAMERA AND CENTERED. Do not put DropPos tag on this")] 
     public Transform dropPos;
 
+    public bool inGame = false; // for simon says
+    private GameManager currentGame;
     public bool holdingObj = false;
     [HideInInspector]public GameObject heldObj;
     private float origVertMinAngle;
@@ -45,7 +47,29 @@ public class Grab : MonoBehaviour
         {
             if (!_torso.isClimbing)
             {
-                GrabObject();
+                if (inGame)
+                {
+                    currentGame.on = false;
+
+                    if (currentGame.on)
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        inGame = false;
+
+                        _torso.canMove = true;
+
+                        _camController.isLocked = true;
+                        _camController.torsoAnims.SetActive(true);
+                        _camController.crosshair.enabled = true;
+                    }
+                }
+                else
+                {
+                    GrabObject();
+                }
             }
         };
     }
@@ -89,7 +113,7 @@ public class Grab : MonoBehaviour
 
     public void GrabObject()
     {
-        if (heldObj != null)
+        if (heldObj != null) //dropping
         {
             InteractableObject obj = heldObj.GetComponent<InteractableObject>();
             RaycastHit bunk;
@@ -119,7 +143,7 @@ public class Grab : MonoBehaviour
 
 
         }
-        else
+        else //grabbing
         {
             RaycastHit hit;
             if (Physics.Raycast(_camController.transform.position, _torso.LookingDirection, out hit, grabRange))
@@ -137,6 +161,25 @@ public class Grab : MonoBehaviour
                         Debug.Log("Grabbed: " + hit.collider.name);
                     }
 
+                }
+                else if (hit.collider.CompareTag("Simon Says"))
+                {
+                    GameManager gameManager = hit.collider.GetComponent<GameManager>();
+
+                    if (gameManager != null)
+                    {
+                        currentGame = gameManager;
+
+                        inGame = true;
+
+                        _torso.canMove = false;
+
+                        _camController.isLocked = false;
+                        _camController.torsoAnims.SetActive(false);
+                        _camController.crosshair.enabled = false;
+
+                        currentGame.on = true;
+                    }
                 }
             }
             else

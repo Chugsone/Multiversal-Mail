@@ -2,6 +2,7 @@ using NUnit.Framework.Constraints;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -9,6 +10,8 @@ using UnityEngine.Rendering;
 public class GameManager : MonoBehaviour
 {
     [Header("Game Setup")]
+    public bool on = true;
+    private bool isAlreadOn = false;
     public bool tileFlash = true;
     public bool clamShellMode;
     [SerializeField] private int numRows = 4;
@@ -126,10 +129,104 @@ public class GameManager : MonoBehaviour
                 }
             }
         }
-        
 
-        gameMode = GameMode.Menu;
-        StartCoroutine(MenuTileAnimation());
+        if (on)
+        {
+            gameMode = GameMode.Menu;
+            StartCoroutine(MenuTileAnimation());
+        }
+        else
+        {
+            gameMode = GameMode.None;
+
+            if (gameArea != null)
+            {
+                gameArea.gameObject.SetActive(false);
+            }
+
+
+            if (clamShellImage != null)
+            {
+                clamShellImage.SetActive(false);
+            }
+
+            if (playButton != null)
+            {
+                playButton.SetActive(true);
+            }
+        }
+
+    }
+
+    private void Update()
+    {
+        if (on && !isAlreadOn)
+        {
+            OnOff();
+        }
+        else if (!on && isAlreadOn)
+        {
+            OnOff();
+        }
+
+        isAlreadOn = on;
+    }
+
+    private void OnOff()
+    {
+        if (on)
+        {
+            Debug.Log("blunk");
+
+            if (gameArea != null)
+            {
+                gameArea.gameObject.SetActive(true);
+            }
+
+
+            if (clamShellImage != null)
+            {
+                clamShellImage.SetActive(true);
+            }
+
+            if (playButton != null)
+            {
+                playButton.SetActive(true);
+            }
+
+            gameMode = GameMode.Menu;
+            StartCoroutine(MenuTileAnimation());
+        }
+        else
+        {
+            if(gameMode != GameMode.Menu) // you cant exit or turn it off after you start
+            {
+                on = true;
+                return;
+            }
+
+            Debug.Log("klunk");
+
+            StopAllCoroutines();
+
+            gameMode = GameMode.None;
+
+            if (gameArea != null)
+            {
+                gameArea.gameObject.SetActive(false);
+            }
+
+
+            if (clamShellImage != null)
+            {
+                clamShellImage.SetActive(false);
+            }
+
+            if (playButton != null)
+            {
+                playButton.SetActive(true);
+            }
+        }
     }
 
     private IEnumerator MenuTileAnimation() 
@@ -162,7 +259,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(duration *1.2f);
     }
 
-    public void PlayLightAndTone(int index)
+    public async Task PlayLightAndTone(int index)
     {
         if (gameMode == GameMode.Playing)
         {
@@ -181,9 +278,12 @@ public class GameManager : MonoBehaviour
                 curentIndex++;
                 if (curentIndex == levelTiles.Count)
                 {
-                    if (levelTiles.Count >= 5)
+                    if (levelTiles.Count - 2 >= 5) // so you play through 5 rounds including the first
                     {
                         Debug.Log("Sequence Completed! Hiding game board.");
+
+                        await Awaitable.WaitForSecondsAsync(.8f);
+
                         gameMode = GameMode.None;
 
                         if (gameArea != null)
@@ -214,6 +314,7 @@ public class GameManager : MonoBehaviour
                 Debug.Log("you failed");
                 //Debug.Log($"you got to level {levelTiles.Count - 2}");
                 gameMode = GameMode.Menu;
+                StartCoroutine(MenuTileAnimation());
                 playButton.SetActive(true);
                 PlayErrorTone();
             }
@@ -520,7 +621,7 @@ private void PlayErrorTone()
 
     private int jigglephysics;
 
-    private void Update()
+    private void FixedUpdate()  //blake did ts
     {
         jigglephysics = 100;
     }
