@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Rendering;
 
 public class GameManager : MonoBehaviour
@@ -12,14 +13,17 @@ public class GameManager : MonoBehaviour
     [Header("Game Setup")]
     public bool on = true;
     private bool isAlreadOn = false;
+
     public bool tileFlash = true;
     public bool clamShellMode;
+
     [SerializeField] private int numRounds = 5;
     [SerializeField] private int numRows = 4;
     [SerializeField] private int numCols = 4;
     private int numTiles;
     private Tile[] tile;
     public bool gameCompleted {  get; private set; }
+    public UnityEvent onGameComplete;
 
     [Header("Game Objects")]
     [SerializeField] private Tile tilePrefab;
@@ -314,6 +318,8 @@ public class GameManager : MonoBehaviour
                         }
 
                         gameCompleted = true;
+
+                        onGameComplete?.Invoke();
                     }
                     else
                     {
