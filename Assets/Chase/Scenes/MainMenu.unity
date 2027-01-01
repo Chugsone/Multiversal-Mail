@@ -860,6 +860,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cutscene
   videoPlayer: {fileID: 1210163735}
+  opening: {fileID: 32900000, guid: ea92bfebf2635af44bb43304de3cac84, type: 3}
+  ending: {fileID: 32900000, guid: c0c9a025ac84b15428bbb8cddabc914b, type: 3}
   videoScreen: {fileID: 1706254567}
   fadeDurtation: 0.2
   test: 0

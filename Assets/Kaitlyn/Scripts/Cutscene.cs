@@ -8,12 +8,25 @@ using UnityEngine.Video;
 public class Cutscene : MonoBehaviour
 {
     public VideoPlayer videoPlayer;
+    public VideoClip opening;
+    public VideoClip ending;
     public RawImage videoScreen;
     public float fadeDurtation;
     public bool test;
 
+    public static bool gameComeplete = false;
+
     void Start()
     {
+        if (!gameComeplete)
+        {
+            videoPlayer.clip = opening;
+        }
+        else
+        {
+            videoPlayer.clip = ending;
+        }
+
         StartCoroutine(PlayCutscene());
     }
 

@@ -206,7 +206,7 @@ public class FirstPersonCam : MonoBehaviour
 
         }
 
-        if(grab != null && !grab.inGame) return;
+        if(grab == null || !grab && grab.inGame) return;
         StartCoroutine(SwitchCam());        
     }
 

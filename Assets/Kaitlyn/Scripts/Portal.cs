@@ -60,6 +60,11 @@ public class Portal : MonoBehaviour
                 {
                     portalEntered = true;
                     SceneManager.LoadScene(nextScene);
+
+                    if(nextScene == "MainMenu")
+                    {
+                        Cutscene.gameComeplete = true;
+                    }
                 }
             }
             else
